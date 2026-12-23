@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Грань Безмолвия — Официальный сайт</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #070a12; color: #f1f5f9; overflow-x: hidden; }
+
+    /* Навигация */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(7, 10, 18, 0.78); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .brand { display: flex; flex-direction: column; text-decoration: none; }
+    .brand strong { font-size: 19px; letter-spacing: 3px; color: #fff; }
+    .brand span { font-size: 10px; letter-spacing: 4px; color: #f3d27a; text-transform: uppercase; }
+    nav { display: flex; gap: 32px; }
+    nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; letter-spacing: 1px; transition: 0.2s; }
+    nav a:hover { color: #f3d27a; }
+    .nav-dl {
+      padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer;
+      background: linear-gradient(90deg, #f5d77f, #e5b94c);
+      color: #111; font-weight: 700; font-size: 13px; text-decoration: none; transition: 0.2s;
+    }
+    .nav-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* Главный экран */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; padding: 120px 60px 80px;
+      background: radial-gradient(circle at 70% 30%, rgba(79, 70, 229, 0.22), transparent 55%),
+                  linear-gradient(180deg, rgba(7,10,18,0.4) 0%, #070a12 100%),
+                  url('bg.jpg') center/cover no-repeat;
+    }
+    .hero-content { max-width: 640px; position: relative; z-index: 2; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 20px;
+      background: rgba(243, 210, 122, 0.14); border: 1px solid rgba(243, 210, 122, 0.4);
+      color: #f3d27a; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 56px; line-height: 1.08; letter-spacing: 2px; margin-bottom: 18px; text-transform: uppercase; }
+    .hero p { font-size: 16px; line-height: 1.65; color: #cbd5e1; margin-bottom: 26px; }
+
+    /* Счётчик предрегистрации */
+    .prereg-counter {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 18px; border-radius: 10px; margin-bottom: 24px;
+      background: rgba(17, 24, 39, 0.75); border: 1px solid rgba(243, 210, 122, 0.35);
+      font-size: 14px; color: #e2e8f0;
+    }
+    .prereg-counter strong { color: #f3d27a; font-size: 18px; letter-spacing: 1px; }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 16px 36px; border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(90deg, #f5d77f, #e5b94c);
+      color: #111; font-size: 15px; font-weight: 800; letter-spacing: 1px;
+      box-shadow: 0 8px 28px rgba(243, 210, 122, 0.3); text-decoration: none; transition: 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-secondary {
+      padding: 16px 28px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; transition: 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Секции */
+    section { padding: 90px 60px; max-width: 1280px; margin: 0 auto; }
+    .sec-title { font-size: 32px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .sec-sub { color: #94a3b8; font-size: 15px; margin-bottom: 36px; }
+
+    /* Награды за предрегистрацию */
+    .rewards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .reward-card {
+      background: rgba(17, 24, 39, 0.72); border: 1px solid rgba(243, 210, 122, 0.25);
+      border-radius: 14px; padding: 24px; text-align: center; position: relative;
+    }
+    .reward-goal {
+      display: inline-block; padding: 4px 12px; border-radius: 20px;
+      background: rgba(243, 210, 122, 0.15); color: #f3d27a;
+      font-size: 12px; font-weight: 700; margin-bottom: 12px;
+    }
+    .reward-card h4 { font-size: 18px; color: #fff; margin-bottom: 6px; }
+    .reward-card p { font-size: 13px; color: #94a3b8; }
+
+    /* Карточки особенностей и новостей */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .card {
+      background: rgba(17, 24, 39, 0.65); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 28px; transition: 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(243, 210, 122, 0.4); }
+    .card-tag { font-size: 11px; color: #f3d27a; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+    .card h3 { font-size: 20px; margin-bottom: 10px; }
+    .card p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+
+    /* Панель сортировки галереи */
+    .gallery-controls {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+    }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 9px 16px; border-radius: 8px; cursor: pointer;
+      background: rgba(17, 24, 39, 0.8); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1; font-size: 13px; font-weight: 600; transition: 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: #f3d27a; color: #f3d27a; background: rgba(243, 210, 122, 0.12);
+    }
+    .sort-select {
+      padding: 9px 16px; border-radius: 8px; cursor: pointer;
+      background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9; font-size: 13px; outline: none;
+    }
+
+    /* Таблица-сетка на 60 карточек */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px;
+    }
+    .char-card {
+      background: rgba(17, 24, 39, 0.75); border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.25s; position: relative;
+      display: flex; flex-direction: column;
+    }
+    .char-card:hover { transform: translateY(-4px); }
+
+    .char-img-box {
+      width: 100%; height: 210px; background: #0b101d; position: relative;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .char-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.35s; }
+    .char-card:hover .char-img-box img { transform: scale(1.06); }
+
+    .lock-overlay {
+      position: absolute; inset: 0; background: rgba(7, 10, 18, 0.58);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      backdrop-filter: blur(2px);
+    }
+    .lock-emoji { font-size: 32px; opacity: 0.45; filter: grayscale(100%); transition: 0.25s; }
+    .char-card:hover .lock-emoji { opacity: 0.75; transform: scale(1.08); }
+    .slot-num { font-size: 11px; color: rgba(148, 163, 184, 0.5); letter-spacing: 1.5px; }
+
+    .rarity-badge {
+      position: absolute; top: 10px; right: 10px; z-index: 3;
+      padding: 4px 9px; border-radius: 5px;
+      font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .rare { border-color: rgba(56, 189, 248, 0.35); }
+    .rare .rarity-badge { background: rgba(14, 165, 233, 0.22); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.7); }
+
+    .leg { border-color: rgba(250, 204, 21, 0.45); }
+    .leg .rarity-badge { background: rgba(234, 179, 8, 0.22); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.75); }
+
+    .myth { border-color: rgba(244, 63, 94, 0.5); }
+    .myth .rarity-badge { background: rgba(244, 63, 94, 0.22); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.75); }
+
+    .limit { border-color: rgba(192, 132, 252, 0.55); box-shadow: 0 0 16px rgba(168, 85, 247, 0.12); }
+    .limit .rarity-badge { background: linear-gradient(90deg, rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.3)); color: #e879f9; border: 1px solid rgba(232, 121, 249, 0.8); }
+
+    .secret { border-color: rgba(148, 163, 184, 0.3); }
+    .secret .rarity-badge { background: rgba(15, 23, 42, 0.85); color: #94a3b8; border: 1px dashed #64748b; }
+    .secret .char-img-box { background: radial-gradient(circle, #172033 0%, #070a12 100%); }
+
+    .char-info { padding: 12px 14px; }
+    .char-role { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .char-info h3 { font-size: 15px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-card.is-locked .char-info h3 { color: #64748b; }
+
+    /* Всплывающее окно предрегистрации */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(4, 6, 12, 0.82); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 440px;
+      background: #0d1322; border: 1px solid rgba(243, 210, 122, 0.45);
+      border-radius: 18px; padding: 32px; position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 18px;
+      background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; }
+    .modal-box h3 { font-size: 24px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+    .modal-box p { font-size: 14px; color: #94a3b8; margin-bottom: 22px; line-height: 1.5; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .form-input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: rgba(7, 10, 18, 0.9); border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff; font-size: 14px; outline: none;
+    }
+    .form-input:focus { border-color: #f3d27a; }
+    .platform-row { display: flex; gap: 10px; }
+    .plat-btn {
+      flex: 1; padding: 11px; border-radius: 10px; cursor: pointer;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1; font-size: 13px; font-weight: 600; transition: 0.2s;
+    }
+    .plat-btn.selected {
+      border-color: #f3d27a; background: rgba(243, 210, 122, 0.15); color: #f3d27a;
+    }
+    .submit-btn {
+      width: 100%; padding: 14px; margin-top: 8px; border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(90deg, #f5d77f, #e5b94c);
+      color: #111; font-size: 15px; font-weight: 800; letter-spacing: 1px;
+    }
+    .submit-btn:hover { filter: brightness(1.06); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .success-msg {
+      display: none; text-align: center; padding: 16px 0;
+    }
+    .success-msg h4 { color: #f3d27a; font-size: 20px; margin-bottom: 8px; }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 40px 60px; text-align: center; color: #64748b; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <strong>ГРАНЬ БЕЗМОЛВИЯ</strong>
+      <span>EDGE OF SILENCE</span>
+    </a>
+    <nav>
+      <a href="#rewards">Награды</a>
+      <a href="#about">Об игре</a>
+      <a href="#gallery">Галерея персонажей</a>
+      <a href="#news">Новости</a>
+    </nav>
+    <button onclick="openPrereg()" class="nav-dl">Предрегистрация</button>
+  </header>
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="badge">Патч 1.0 • Открыта предрегистрация</div>
+      <h1>Шаг за пределы Разлома</h1>
+      <p>Динамичная аниме экшен-RPG с тактическими комбо, исследованием аномальных зон и системой резонанса героев. Доступно на ПК и в VR.</p>
+
+      <div class="prereg-counter">
+        <span>Уже зарегистрировались:</span>
+        <strong id="counterVal">0</strong>
+        <span>Искателей</span>
+      </div>
+
+      <div class="hero-btns">
+        <button onclick="openPrereg()" class="btn-primary">Предрегистрация</button>
+        <a href="#rewards" class="btn-secondary">Награды за цели</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="rewards">
+    <h2 class="sec-title">Награды предрегистрации</h2>
+    <p class="sec-sub">Подарки, которые получат все игроки на старте патча 1.0</p>
+    <div class="rewards-grid">
+      <div class="reward-card">
+        <div class="reward-goal">Цель: 100 игроков</div>
+        <h4>500 Кристаллов</h4>
+        <p>5 стартовых призывов в любом баннере</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-goal">Цель: 500 игроков</div>
+        <h4>1 000 Кристаллов</h4>
+        <p>Ещё 10 круток на старте сервера</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-goal">Цель: 1 000 игроков</div>
+        <h4>Редкий Резонатор</h4>
+        <p>Гарантированный герой поддержки в отряд</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-goal">Цель: 2 500 игроков</div>
+        <h4>Особый титул и рамка</h4>
+        <p>Эксклюзивный знак «Первопроходец Разлома»</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="sec-title">Особенности мира</h2>
+    <p class="sec-sub">Что ждёт тебя на Грани Безмолвия</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-tag">Боевая система</div>
+        <h3>Молниеносные комбо и рывки</h3>
+        <p>Мгновенные уклонения из стойки, воздушные выпады и комбинации стихийных навыков без задержек.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Резонанс</div>
+        <h3>Честная система призыва</h3>
+        <p>Собирай отряд уникальных героев всего за 100 кристаллов за призыв и открывай их сюжетные главы.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">ПК и VR</div>
+        <h3>Полное погружение</h3>
+        <p>Играй с классическим управлением от третьего лица на ПК или переносись в мир Разлома в VR-шлеме.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="sec-title">Галерея персонажей</h2>
+    <p class="sec-sub">Архив резонаторов мира «Грань Безмолвия» (60 ячеек)</p>
+
+    <div class="gallery-controls">
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Все (60)</button>
+        <button class="filter-btn" onclick="setFilter('rare', this)">Редкий</button>
+        <button class="filter-btn" onclick="setFilter('leg', this)">Лег</button>
+        <button class="filter-btn" onclick="setFilter('myth', this)">Миф</button>
+        <button class="filter-btn" onclick="setFilter('limit', this)">Лимит</button>
+        <button class="filter-btn" onclick="setFilter('secret', this)">???</button>
+      </div>
+
+      <select class="sort-select" id="sortSelect" onchange="renderGallery()">
+        <option value="default">Сортировка: По порядку (#1 — #60)</option>
+        <option value="unlocked-first">Сначала открытые</option>
+        <option value="rarity-desc">По редкости: ??? → Редкий</option>
+        <option value="rarity-asc">По редкости: Редкий → ???</option>
+      </select>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <section id="news">
+    <h2 class="sec-title">Дневник разработки</h2>
+    <p class="sec-sub">Последние новости проекта</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-tag">Патч 0.1.0</div>
+        <h3>Запуск официального сайта и предрегистрации</h3>
+        <p>Открыта предварительная запись для первых Искателей перед релизом версии 1.0.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Анимация и графика</div>
+        <h3>Переход на живой захват движений</h3>
+        <p>Внедряем плавную боевую пластику и живую мимику персонажей для сюжетных кат-сцен.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Проект «Грань Безмолвия». Все права защищены.
+  </footer>
+
+  <!-- Модальное окно предрегистрации -->
+  <div class="modal-backdrop" id="preregModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePrereg()">✕</button>
+
+      <div id="preregFormBox">
+        <h3>Предрегистрация</h3>
+        <p>Оставь свой контакт, чтобы получить уведомление о выходе лаунчера и забрать стартовые награды.</p>
+
+        <form id="preregForm" onsubmit="submitPrereg(event)">
+          <div class="form-group">
+            <label>Email или @Telegram</label>
+            <input type="text" id="contactInput" class="form-input" placeholder="например: @username или mail@bk.ru" required />
+          </div>
+
+          <div class="form-group">
+            <label>Где планируешь играть?</label>
+            <div class="platform-row">
+              <button type="button" class="plat-btn selected" onclick="selectPlatform('ПК (Windows)', this)">ПК (Windows)</button>
+              <button type="button" class="plat-btn" onclick="selectPlatform('VR Шлем', this)">VR Шлем</button>
+            </div>
+            <input type="hidden" id="platformInput" value="ПК (Windows)" />
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">Зарегистрироваться</button>
+        </form>
+      </div>
+
+      <div class="success-msg" id="preregSuccess">
+        <h4>Ты в списке Искателей!</h4>
+        <p>Заявка принята. Как только лаунчер патча 1.0 станет доступен для скачивания, мы сразу сообщим тебе.</p>
+        <button onclick="closePrereg()" class="btn-secondary" style="margin-top: 10px;">Отлично</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- НАСТОЯЩАЯ ПРЕДРЕГИСТРАЦИЯ И ЖИВОЙ СЧЁТЧИК ---
+    var FORMSPREE_URL = 'https://formspree.io/f/xrpkoaek';
+    var COUNTER_GET = 'https://abacus.jasoncameron.dev/get/gran_bezmolviya_savlikcevv/prereg';
+    var COUNTER_HIT = 'https://abacus.jasoncameron.dev/hit/gran_bezmolviya_savlikcevv/prereg';
+
+    function updateCounterDisplay(val) {
+      var num = parseInt(val, 10) || 0;
+      document.getElementById('counterVal').textContent = num;
+      localStorage.setItem('gb_cached_count', String(num));
+    }
+
+    // Показываем сохранённое значение сразу, а затем обновляем из сети
+    var cached = localStorage.getItem('gb_cached_count');
+    if (cached) {
+      document.getElementById('counterVal').textContent = cached;
+    }
+
+    fetch(COUNTER_GET)
+      .then(function(res) {
+        if (!res.ok) throw new Error('not found');
+        return res.json();
+      })
+      .then(function(data) {
+        if (typeof data.value === 'number') {
+          updateCounterDisplay(data.value);
+        }
+      })
+      .catch(function() {
+        // Если счётчик ещё не создавался в облаке — оставляем 0 до первого нажатия
+      });
+
+    function openPrereg() {
+      document.getElementById('preregModal').classList.add('open');
+      document.getElementById('preregFormBox').style.display = 'block';
+      document.getElementById('preregSuccess').style.display = 'none';
+      var submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Зарегистрироваться';
+    }
+
+    function closePrereg() {
+      document.getElementById('preregModal').classList.remove('open');
+    }
+
+    function selectPlatform(plat, btn) {
+      document.getElementById('platformInput').value = plat;
+      var btns = document.querySelectorAll('.plat-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('selected');
+      }
+      btn.classList.add('selected');
+    }
+
+    function submitPrereg(e) {
+      e.preventDefault();
+      var contact = document.getElementById('contactInput').value;
+      var platform = document.getElementById('platformInput').value;
+      var submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
+
+      fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ contact: contact, platform: platform })
+      })
+      .then(function() {
+        // Сразу прибавляем +1 визуально и синхронизируем с облаком
+        var current = parseInt(document.getElementById('counterVal').textContent, 10) || 0;
+        updateCounterDisplay(current + 1);
+
+        fetch(COUNTER_HIT)
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (typeof data.value === 'number') {
+              updateCounterDisplay(data.value);
+            }
+          })
+          .catch(function() {});
+
+        document.getElementById('contactInput').value = '';
+        document.getElementById('preregFormBox').style.display = 'none';
+        document.getElementById('preregSuccess').style.display = 'block';
+      })
+      .catch(function() {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Зарегистрироваться';
+        alert('Не удалось отправить заявку. Проверь соединение с интернетом и попробуй снова.');
+      });
+    }
+
+    // --- ГАЛЕРЕЯ ПЕРСОНАЖЕЙ ---
+    var rarityLabels = {
+      rare: 'Редкий',
+      leg: 'Лег',
+      myth: 'Миф',
+      limit: 'Лимит',
+      secret: '???'
+    };
+
+    var rarityRank = {
+      rare: 1,
+      leg: 2,
+      myth: 3,
+      limit: 4,
+      secret: 5
+    };
+
+    var customSlots = {
+      1: { name: 'Странник Грани', role: 'Главный герой • Мечник', rarity: 'leg', img: '', locked: true },
+      2: { name: 'Стартовый герой #2', role: 'Патч 1.0', rarity: 'rare', img: '', locked: true },
+      3: { name: 'Ивентовый герой #1', role: 'Патч 1.0', rarity: 'myth', img: '', locked: true },
+      4: { name: 'Серафима', role: 'Патч 2.0 / 3.0', rarity: 'limit', img: '', locked: true },
+      60: { name: 'Засекречено', role: 'Данные скрыты', rarity: 'secret', img: '', locked: true }
+    };
+
+    var pattern = ['rare', 'rare', 'leg', 'rare', 'myth', 'rare', 'leg', 'limit', 'myth', 'secret'];
+    var allSlots = [];
+
+    for (var i = 1; i <= 60; i++) {
+      if (customSlots[i]) {
+        allSlots.push({
+          id: i,
+          name: customSlots[i].name,
+          role: customSlots[i].role,
+          rarity: customSlots[i].rarity,
+          img: customSlots[i].img,
+          locked: customSlots[i].locked
+        });
+      } else {
+        var r = pattern[(i - 1) % pattern.length];
+        allSlots.push({
+          id: i,
+          name: r === 'secret' ? '???' : 'Неизвестный резонатор',
+          role: 'Слот #' + i,
+          rarity: r,
+          img: '',
+          locked: true
+        });
+      }
+    }
+
+    var currentFilter = 'all';
+
+    function setFilter(rarity, btn) {
+      currentFilter = rarity;
+      var btns = document.querySelectorAll('.filter-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.remove('active');
+      }
+      btn.classList.add('active');
+      renderGallery();
+    }
+
+    function renderGallery() {
+      var grid = document.getElementById('galleryGrid');
+      var sortMode = document.getElementById('sortSelect').value;
+
+      var list = allSlots.filter(function(item) {
+        return currentFilter === 'all' || item.rarity === currentFilter;
+      });
+
+      if (sortMode === 'unlocked-first') {
+        list.sort(function(a, b) { return (a.locked ? 1 : 0) - (b.locked ? 1 : 0) || a.id - b.id; });
+      } else if (sortMode === 'rarity-desc') {
+        list.sort(function(a, b) { return rarityRank[b.rarity] - rarityRank[a.rarity] || a.id - b.id; });
+      } else if (sortMode === 'rarity-asc') {
+        list.sort(function(a, b) { return rarityRank[a.rarity] - rarityRank[b.rarity] || a.id - b.id; });
+      } else {
+        list.sort(function(a, b) { return a.id - b.id; });
+      }
+
+      var html = '';
+      for (var k = 0; k < list.length; k++) {
+        var item = list[k];
+        var lockedClass = item.locked ? ' is-locked' : '';
+        var imgHtml = item.img ? '<img src="' + item.img + '" alt="' + item.name + '">' : '';
+        var lockHtml = item.locked
+          ? '<div class="lock-overlay"><div class="lock-emoji">🔒</div><span class="slot-num">#' + item.id + '</span></div>'
+          : '';
+
+        html += '<div class="char-card ' + item.rarity + lockedClass + '">' +
+                  '<div class="char-img-box">' +
+                    '<span class="rarity-badge">' + rarityLabels[item.rarity] + '</span>' +
+                    imgHtml +
+                    lockHtml +
+                  '</div>' +
+                  '<div class="char-info">' +
+                    '<div class="char-role">' + item.role + '</div>' +
+                    '<h3>' + item.name + '</h3>' +
+                  '</div>' +
+                '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    renderGallery();
+  </script>
+
+</body>
+</html>
