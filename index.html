@@ -4,605 +4,602 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Грань Безмолвия — Официальный сайт игры</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <meta name="description" content="Добро пожаловать на Грань Безмолвия. Аниме экшен-RPG для ПК и VR: боевые комбо, исследование Разлома и призыв резонаторов. Успей записаться на старт версии 1.0." />
-  <meta name="keywords" content="Грань Безмолвия, Edge of Silence, аниме игра, экшен RPG, гача игра, ПК и VR, предрегистрация" />
-
-  <!-- Превью при отправке ссылки в Telegram, ВК и Discord -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Грань Безмолвия — Шаг за пределы Разлома" />
-  <meta property="og:description" content="Добро пожаловать на Грань Безмолвия. Записывайся на предрегистрацию версии 1.0 для ПК и VR и забирай награды на старте." />
-  <meta property="og:url" content="https://savlikcevv.github.io/gran_bezmolviya/" />
-  <meta property="og:image" content="https://savlikcevv.github.io/gran_bezmolviya/bg.jpg" />
-
+  <meta name="description" content="Грань Безмолвия (Edge of Silence) — динамичная 3D аниме экшен-RPG с тактическими комбо и системой резонанса героев для ПК и VR. Открыта предрегистрация на патч 1.0!" />
+  <meta property="og:title" content="Грань Безмолвия (Edge of Silence) — Предрегистрация" />
+  <meta property="og:description" content="Шаг за пределы Разлома. Присоединяйся к предрегистрации на патч 1.0 для ПК и VR и забирай стартовые награды!" />
+  <meta property="og:image" content="bg.jpg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(15, 22, 38, 0.72);
+      --border: rgba(243, 210, 122, 0.25);
+      --gold: #f3d27a;
+      --gold-dark: #c9a145;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background: #070a12; color: #f1f5f9; overflow-x: hidden; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Живой фон и частицы */
+    .bg-fixed {
+      position: fixed; inset: -4%; z-index: -3;
+      background: linear-gradient(to bottom, rgba(7,10,18,0.52), rgba(7,10,18,0.94)), url('bg.jpg') center/cover no-repeat;
+      animation: bgBreathe 18s ease-in-out infinite alternate;
+    }
+    @keyframes bgBreathe {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.04) translate(-1%, -1%); }
+    }
+    #riftParticles {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    }
 
     /* Навигация */
     header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      position: sticky; top: 0; z-index: 50;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 18px 60px;
-      background: rgba(7, 10, 18, 0.78); backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 6%;
+      background: rgba(7, 10, 18, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; flex-direction: column; text-decoration: none; }
-    .brand strong { font-size: 19px; letter-spacing: 3px; color: #fff; }
-    .brand span { font-size: 10px; letter-spacing: 4px; color: #f3d27a; text-transform: uppercase; }
-    nav { display: flex; gap: 32px; }
-    nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; letter-spacing: 1px; transition: 0.2s; }
-    nav a:hover { color: #f3d27a; }
-    .nav-dl {
-      padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer;
-      background: linear-gradient(90deg, #f5d77f, #e5b94c);
-      color: #111; font-weight: 700; font-size: 13px; text-decoration: none; transition: 0.2s;
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .logo img { width: 38px; height: 38px; border-radius: 8px; box-shadow: 0 0 14px rgba(243, 210, 122, 0.3); }
+    .logo-title { font-weight: 800; letter-spacing: 1px; color: var(--gold); font-size: 1.1rem; }
+    .logo-sub { font-size: 0.7rem; letter-spacing: 2px; color: var(--muted); display: block; }
+    nav { display: flex; gap: 24px; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
+    nav a:hover { color: var(--gold); }
+
+    /* Кнопки с бликом */
+    .btn {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #070a12; font-weight: 700; border: none;
+      padding: 12px 26px; border-radius: 10px; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; display: inline-block;
     }
-    .nav-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn::after {
+      content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 4.5s infinite;
+    }
+    @keyframes btnShine {
+      0%, 70% { left: -120%; }
+      100% { left: 160%; }
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(243, 210, 122, 0.4); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      background: rgba(255,255,255,0.06); color: var(--gold);
+      border: 1px solid var(--border); backdrop-filter: blur(8px);
+    }
+    .btn-outline::after { display: none; }
+    .btn-outline:hover { background: rgba(243, 210, 122, 0.14); }
 
     /* Главный экран */
     .hero {
-      min-height: 100vh; position: relative;
-      display: flex; align-items: center; padding: 120px 60px 80px;
-      background: radial-gradient(circle at 70% 30%, rgba(79, 70, 229, 0.22), transparent 55%),
-                  linear-gradient(180deg, rgba(7,10,18,0.4) 0%, #070a12 100%),
-                  url('bg.jpg') center/cover no-repeat;
+      min-height: 86vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 60px 20px;
     }
-    .hero-content { max-width: 640px; position: relative; z-index: 2; }
     .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 20px;
-      background: rgba(243, 210, 122, 0.14); border: 1px solid rgba(243, 210, 122, 0.4);
-      color: #f3d27a; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px;
+      padding: 6px 16px; border-radius: 999px;
+      background: rgba(243, 210, 122, 0.12); border: 1px solid var(--border);
+      color: var(--gold); font-size: 0.85rem; margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(243, 210, 122, 0.15);
     }
-    .hero h1 { font-size: 56px; line-height: 1.08; letter-spacing: 2px; margin-bottom: 18px; text-transform: uppercase; }
-    .hero p { font-size: 16px; line-height: 1.65; color: #cbd5e1; margin-bottom: 26px; }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.3rem); font-weight: 800;
+      background: linear-gradient(to right, #fff, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 6px 24px rgba(0,0,0,0.6));
+    }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.1rem; margin-bottom: 26px; }
+    .counter-box {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 12px 28px; border-radius: 14px; backdrop-filter: blur(12px);
+      margin-bottom: 28px; font-size: 1.05rem;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .live-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 10px #22c55e; animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+    .counter-box strong { color: var(--gold); font-size: 1.35rem; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 
-    /* Счётчик предрегистрации */
-    .prereg-counter {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 10px 18px; border-radius: 10px; margin-bottom: 24px;
-      background: rgba(17, 24, 39, 0.75); border: 1px solid rgba(243, 210, 122, 0.35);
-      font-size: 14px; color: #e2e8f0;
+    /* Секции и анимация появления */
+    section { padding: 80px 6%; max-width: 1280px; margin: 0 auto; }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
     }
-    .prereg-counter strong { color: #f3d27a; font-size: 18px; letter-spacing: 1px; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-primary {
-      padding: 16px 36px; border-radius: 10px; border: none; cursor: pointer;
-      background: linear-gradient(90deg, #f5d77f, #e5b94c);
-      color: #111; font-size: 15px; font-weight: 800; letter-spacing: 1px;
-      box-shadow: 0 8px 28px rgba(243, 210, 122, 0.3); text-decoration: none; transition: 0.2s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .btn-secondary {
-      padding: 16px 28px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; transition: 0.2s;
-    }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
-
-    /* Секции */
-    section { padding: 90px 60px; max-width: 1280px; margin: 0 auto; }
-    .sec-title { font-size: 32px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-    .sec-sub { color: #94a3b8; font-size: 15px; margin-bottom: 36px; }
-
-    /* Награды за предрегистрацию */
-    .rewards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
-    .reward-card {
-      background: rgba(17, 24, 39, 0.72); border: 1px solid rgba(243, 210, 122, 0.25);
-      border-radius: 14px; padding: 24px; text-align: center; position: relative;
-    }
-    .reward-goal {
-      display: inline-block; padding: 4px 12px; border-radius: 20px;
-      background: rgba(243, 210, 122, 0.15); color: #f3d27a;
-      font-size: 12px; font-weight: 700; margin-bottom: 12px;
-    }
-    .reward-card h4 { font-size: 18px; color: #fff; margin-bottom: 6px; }
-    .reward-card p { font-size: 13px; color: #94a3b8; }
-
-    /* Карточки особенностей и новостей */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .sec-head { text-align: center; margin-bottom: 48px; }
+    .sec-head h2 { font-size: 2.1rem; color: var(--gold); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
     .card {
-      background: rgba(17, 24, 39, 0.65); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px; padding: 28px; transition: 0.25s;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px; backdrop-filter: blur(12px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(243, 210, 122, 0.4); }
-    .card-tag { font-size: 11px; color: #f3d27a; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
-    .card h3 { font-size: 20px; margin-bottom: 10px; }
-    .card p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+    .card:hover {
+      border-color: var(--gold); transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(243, 210, 122, 0.12);
+    }
+    .tag { font-size: 0.8rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+    .card h3, .card h4 { margin-bottom: 10px; font-size: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Панель сортировки галереи */
+    /* Галерея */
     .gallery-controls {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+      align-items: center; margin-bottom: 26px;
     }
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      padding: 9px 16px; border-radius: 8px; cursor: pointer;
-      background: rgba(17, 24, 39, 0.8); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1; font-size: 13px; font-weight: 600; transition: 0.2s;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--text); padding: 8px 16px; border-radius: 8px; cursor: pointer;
+      transition: 0.2s;
     }
-    .filter-btn:hover, .filter-btn.active {
-      border-color: #f3d27a; color: #f3d27a; background: rgba(243, 210, 122, 0.12);
+    .filter-btn.active { background: var(--gold); color: #070a12; font-weight: 700; }
+    select {
+      background: #0f1626; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; outline: none;
     }
-    .sort-select {
-      padding: 9px 16px; border-radius: 8px; cursor: pointer;
-      background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f1f5f9; font-size: 13px; outline: none;
+    .char-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;
     }
-
-    /* Таблица-сетка на 60 карточек */
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px;
+    .char-slot {
+      background: rgba(15, 22, 38, 0.6); border: 1px dashed rgba(243, 210, 122, 0.28);
+      border-radius: 14px; padding: 22px 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 165px; transition: 0.25s;
     }
-    .char-card {
-      background: rgba(17, 24, 39, 0.75); border-radius: 12px; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.25s; position: relative;
-      display: flex; flex-direction: column;
+    .char-slot:hover {
+      border-color: var(--gold); background: rgba(243, 210, 122, 0.07);
+      transform: translateY(-3px);
     }
-    .char-card:hover { transform: translateY(-4px); }
-
-    .char-img-box {
-      width: 100%; height: 210px; background: #0b101d; position: relative;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .char-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.35s; }
-    .char-card:hover .char-img-box img { transform: scale(1.06); }
-
-    .lock-overlay {
-      position: absolute; inset: 0; background: rgba(7, 10, 18, 0.58);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      backdrop-filter: blur(2px);
-    }
-    .lock-emoji { font-size: 32px; opacity: 0.45; filter: grayscale(100%); transition: 0.25s; }
-    .char-card:hover .lock-emoji { opacity: 0.75; transform: scale(1.08); }
-    .slot-num { font-size: 11px; color: rgba(148, 163, 184, 0.5); letter-spacing: 1.5px; }
-
-    .rarity-badge {
-      position: absolute; top: 10px; right: 10px; z-index: 3;
-      padding: 4px 9px; border-radius: 5px;
-      font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-      backdrop-filter: blur(6px);
-    }
-
-    .rare { border-color: rgba(56, 189, 248, 0.35); }
-    .rare .rarity-badge { background: rgba(14, 165, 233, 0.22); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.7); }
-
-    .leg { border-color: rgba(250, 204, 21, 0.45); }
-    .leg .rarity-badge { background: rgba(234, 179, 8, 0.22); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.75); }
-
-    .myth { border-color: rgba(244, 63, 94, 0.5); }
-    .myth .rarity-badge { background: rgba(244, 63, 94, 0.22); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.75); }
-
-    .limit { border-color: rgba(192, 132, 252, 0.55); box-shadow: 0 0 16px rgba(168, 85, 247, 0.12); }
-    .limit .rarity-badge { background: linear-gradient(90deg, rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.3)); color: #e879f9; border: 1px solid rgba(232, 121, 249, 0.8); }
-
-    .secret { border-color: rgba(148, 163, 184, 0.3); }
-    .secret .rarity-badge { background: rgba(15, 23, 42, 0.85); color: #94a3b8; border: 1px dashed #64748b; }
-    .secret .char-img-box { background: radial-gradient(circle, #172033 0%, #070a12 100%); }
-
-    .char-info { padding: 12px 14px; }
-    .char-role { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-    .char-info h3 { font-size: 15px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .char-card.is-locked .char-info h3 { color: #64748b; }
-
-    /* Всплывающее окно предрегистрации */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(4, 6, 12, 0.82); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 440px;
-      background: #0d1322; border: 1px solid rgba(243, 210, 122, 0.45);
-      border-radius: 18px; padding: 32px; position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    }
-    .modal-close {
-      position: absolute; top: 16px; right: 18px;
-      background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer;
-    }
-    .modal-close:hover { color: #fff; }
-    .modal-box h3 { font-size: 24px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
-    .modal-box p { font-size: 14px; color: #94a3b8; margin-bottom: 22px; line-height: 1.5; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; letter-spacing: 0.5px; }
-    .form-input {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      background: rgba(7, 10, 18, 0.9); border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff; font-size: 14px; outline: none;
-    }
-    .form-input:focus { border-color: #f3d27a; }
-    .platform-row { display: flex; gap: 10px; }
-    .plat-btn {
-      flex: 1; padding: 11px; border-radius: 10px; cursor: pointer;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #cbd5e1; font-size: 13px; font-weight: 600; transition: 0.2s;
-    }
-    .plat-btn.selected {
-      border-color: #f3d27a; background: rgba(243, 210, 122, 0.15); color: #f3d27a;
-    }
-    .submit-btn {
-      width: 100%; padding: 14px; margin-top: 8px; border-radius: 10px; border: none; cursor: pointer;
-      background: linear-gradient(90deg, #f5d77f, #e5b94c);
-      color: #111; font-size: 15px; font-weight: 800; letter-spacing: 1px;
-    }
-    .submit-btn:hover { filter: brightness(1.06); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .success-msg {
-      display: none; text-align: center; padding: 16px 0;
-    }
-    .success-msg h4 { color: #f3d27a; font-size: 20px; margin-bottom: 8px; }
+    .lock-icon { font-size: 1.7rem; margin-bottom: 8px; opacity: 0.85; }
+    .slot-num { font-size: 0.75rem; color: var(--gold); margin-bottom: 4px; }
+    .slot-name { font-size: 0.85rem; color: var(--muted); }
 
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 40px 60px; text-align: center; color: #64748b; font-size: 13px;
+      text-align: center; padding: 36px 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem; margin-top: 40px;
     }
+
+    /* Модальное окно регистрации */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(10px); display: none; justify-content: center;
+      align-items: center; z-index: 100; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      background: #0d1424; border: 1px solid var(--gold);
+      border-radius: 20px; max-width: 440px; width: 100%;
+      padding: 32px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.75);
+    }
+    .close-modal {
+      position: absolute; top: 16px; right: 18px; background: none;
+      border: none; color: var(--muted); font-size: 1.3rem; cursor: pointer;
+    }
+    .close-modal:hover { color: #fff; }
+    .modal h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .field { margin-bottom: 16px; text-align: left; }
+    .field label { display: block; font-size: 0.85rem; color: var(--gold); margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: #fff; font-size: 1rem; outline: none; transition: 0.2s;
+    }
+    .field input:focus { border-color: var(--gold); box-shadow: 0 0 12px rgba(243, 210, 122, 0.2); }
+    .plat-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .plat-btn {
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: var(--text); cursor: pointer; font-weight: 600;
+      transition: 0.2s;
+    }
+    .plat-btn.active { border-color: var(--gold); background: rgba(243, 210, 122, 0.18); color: var(--gold); }
+    .status-msg {
+      font-size: 0.88rem; margin-bottom: 14px; padding: 10px 12px;
+      border-radius: 8px; display: none;
+    }
+    .status-msg.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+    .status-msg.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
+    .otp-input {
+      text-align: center; font-size: 1.5rem !important; letter-spacing: 6px; font-weight: 700;
+    }
+    @media (max-width: 768px) { nav a:not(.btn) { display: none; } }
   </style>
 </head>
 <body>
+  <div class="bg-fixed"></div>
+  <canvas id="riftParticles"></canvas>
 
   <header>
-    <a href="#" class="brand">
-      <strong>ГРАНЬ БЕЗМОЛВИЯ</strong>
-      <span>EDGE OF SILENCE</span>
+    <a href="#" class="logo">
+      <img src="favicon.png" alt="Logo" />
+      <div>
+        <span class="logo-title">ГРАНЬ БЕЗМОЛВИЯ</span>
+        <span class="logo-sub">EDGE OF SILENCE</span>
+      </div>
     </a>
     <nav>
       <a href="#rewards">Награды</a>
       <a href="#about">Об игре</a>
       <a href="#gallery">Галерея персонажей</a>
       <a href="#news">Новости</a>
+      <button class="btn" onclick="openModal()">Предрегистрация</button>
     </nav>
-    <button onclick="openPrereg()" class="nav-dl">Предрегистрация</button>
   </header>
 
-  <div class="hero">
-    <div class="hero-content">
+  <main>
+    <section class="hero">
       <div class="badge">Патч 1.0 • Открыта предрегистрация</div>
       <h1>Шаг за пределы Разлома</h1>
       <p>Динамичная аниме экшен-RPG с тактическими комбо, исследованием аномальных зон и системой резонанса героев. Доступно на ПК и в VR.</p>
+      <div class="counter-box">
+        <span class="live-dot"></span>
+        <span>Уже зарегистрировались: <strong id="seekerCount">...</strong> Искателей</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" onclick="openModal()">Предрегистрация</button>
+        <a href="#rewards" class="btn btn-outline">Награды за цели</a>
+      </div>
+    </section>
 
-      <div class="prereg-counter">
-        <span>Уже зарегистрировались:</span>
-        <strong id="counterVal">0</strong>
-        <span>Искателей</span>
+    <section id="rewards" class="reveal">
+      <div class="sec-head">
+        <h2>Награды предрегистрации</h2>
+        <p>Подарки, которые получат все подтверждённые игроки на старте патча 1.0</p>
       </div>
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag">Цель: 100 игроков</span>
+          <h4>500 Кристаллов</h4>
+          <p>5 стартовых призывов в любом баннере</p>
+        </div>
+        <div class="card">
+          <span class="tag">Цель: 500 игроков</span>
+          <h4>1 000 Кристаллов</h4>
+          <p>Ещё 10 круток на старте сервера</p>
+        </div>
+        <div class="card">
+          <span class="tag">Цель: 1 000 игроков</span>
+          <h4>Редкий Резонатор</h4>
+          <p>Гарантированный герой поддержки в отряд</p>
+        </div>
+        <div class="card">
+          <span class="tag">Цель: 2 500 игроков</span>
+          <h4>Особый титул и рамка</h4>
+          <p>Эксклюзивный знак «Первопроходец Разлома»</p>
+        </div>
+      </div>
+    </section>
 
-      <div class="hero-btns">
-        <button onclick="openPrereg()" class="btn-primary">Предрегистрация</button>
-        <a href="#rewards" class="btn-secondary">Награды за цели</a>
+    <section id="about" class="reveal">
+      <div class="sec-head">
+        <h2>Особенности мира</h2>
+        <p>Что ждёт тебя на Грани Безмолвия</p>
       </div>
-    </div>
-  </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Боевая система</span>
+          <h3>Молниеносные комбо и рывки</h3>
+          <p>Мгновенные уклонения из стойки, воздушные выпады и комбинации стихийных навыков без задержек.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Резонанс</span>
+          <h3>Честная система призыва</h3>
+          <p>Собирай отряд уникальных героев всего за 100 кристаллов за призыв и открывай их сюжетные главы.</p>
+        </div>
+        <div class="card">
+          <span class="tag">ПК и VR</span>
+          <h3>Полное погружение</h3>
+          <p>Играй с классическим управлением от третьего лица на ПК или переносись в мир Разлома в VR-шлеме.</p>
+        </div>
+      </div>
+    </section>
 
-  <section id="rewards">
-    <h2 class="sec-title">Награды предрегистрации</h2>
-    <p class="sec-sub">Подарки, которые получат все игроки на старте патча 1.0</p>
-    <div class="rewards-grid">
-      <div class="reward-card">
-        <div class="reward-goal">Цель: 100 игроков</div>
-        <h4>500 Кристаллов</h4>
-        <p>5 стартовых призывов в любом баннере</p>
+    <section id="gallery" class="reveal">
+      <div class="sec-head">
+        <h2>Галерея персонажей</h2>
+        <p>Архив резонаторов мира «Грань Безмолвия» (60 ячеек)</p>
       </div>
-      <div class="reward-card">
-        <div class="reward-goal">Цель: 500 игроков</div>
-        <h4>1 000 Кристаллов</h4>
-        <p>Ещё 10 круток на старте сервера</p>
+      <div class="gallery-controls">
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterChars('all', this)">Все (60)</button>
+          <button class="filter-btn" onclick="filterChars('locked', this)">??? (60)</button>
+        </div>
+        <select onchange="sortChars(this.value)">
+          <option value="asc">Сортировка: По порядку (#1 — #60)</option>
+          <option value="desc">Сортировка: С конца (#60 — #1)</option>
+        </select>
       </div>
-      <div class="reward-card">
-        <div class="reward-goal">Цель: 1 000 игроков</div>
-        <h4>Редкий Резонатор</h4>
-        <p>Гарантированный герой поддержки в отряд</p>
-      </div>
-      <div class="reward-card">
-        <div class="reward-goal">Цель: 2 500 игроков</div>
-        <h4>Особый титул и рамка</h4>
-        <p>Эксклюзивный знак «Первопроходец Разлома»</p>
-      </div>
-    </div>
-  </section>
+      <div class="char-grid" id="charGrid"></div>
+    </section>
 
-  <section id="about">
-    <h2 class="sec-title">Особенности мира</h2>
-    <p class="sec-sub">Что ждёт тебя на Грани Безмолвия</p>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-tag">Боевая система</div>
-        <h3>Молниеносные комбо и рывки</h3>
-        <p>Мгновенные уклонения из стойки, воздушные выпады и комбинации стихийных навыков без задержек.</p>
+    <section id="news" class="reveal">
+      <div class="sec-head">
+        <h2>Дневник разработки</h2>
+        <p>Последние новости проекта</p>
       </div>
-      <div class="card">
-        <div class="card-tag">Резонанс</div>
-        <h3>Честная система призыва</h3>
-        <p>Собирай отряд уникальных героев всего за 100 кристаллов за призыв и открывай их сюжетные главы.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Патч 0.1.0</span>
+          <h3>Запуск официального сайта и предрегистрации</h3>
+          <p>Открыта предварительная запись с подтверждением аккаунта для первых Искателей перед релизом версии 1.0.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Анимация и графика</span>
+          <h3>Переход на живой захват движений</h3>
+          <p>Внедряем плавную боевую пластику и живую мимику персонажей для сюжетных кат-сцен.</p>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-tag">ПК и VR</div>
-        <h3>Полное погружение</h3>
-        <p>Играй с классическим управлением от третьего лица на ПК или переносись в мир Разлома в VR-шлеме.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery">
-    <h2 class="sec-title">Галерея персонажей</h2>
-    <p class="sec-sub">Архив резонаторов мира «Грань Безмолвия» (60 ячеек)</p>
-
-    <div class="gallery-controls">
-      <div class="filters">
-        <button class="filter-btn active" onclick="setFilter('all', this)">Все (60)</button>
-        <button class="filter-btn" onclick="setFilter('rare', this)">Редкий</button>
-        <button class="filter-btn" onclick="setFilter('leg', this)">Лег</button>
-        <button class="filter-btn" onclick="setFilter('myth', this)">Миф</button>
-        <button class="filter-btn" onclick="setFilter('limit', this)">Лимит</button>
-        <button class="filter-btn" onclick="setFilter('secret', this)">???</button>
-      </div>
-
-      <select class="sort-select" id="sortSelect" onchange="renderGallery()">
-        <option value="default">Сортировка: По порядку (#1 — #60)</option>
-        <option value="unlocked-first">Сначала открытые</option>
-        <option value="rarity-desc">По редкости: ??? → Редкий</option>
-        <option value="rarity-asc">По редкости: Редкий → ???</option>
-      </select>
-    </div>
-
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </section>
-
-  <section id="news">
-    <h2 class="sec-title">Дневник разработки</h2>
-    <p class="sec-sub">Последние новости проекта</p>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-tag">Патч 0.1.0</div>
-        <h3>Запуск официального сайта и предрегистрации</h3>
-        <p>Открыта предварительная запись для первых Искателей перед релизом версии 1.0.</p>
-      </div>
-      <div class="card">
-        <div class="card-tag">Анимация и графика</div>
-        <h3>Переход на живой захват движений</h3>
-        <p>Внедряем плавную боевую пластику и живую мимику персонажей для сюжетных кат-сцен.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     © 2026 Проект «Грань Безмолвия». Все права защищены.
   </footer>
 
-  <!-- Модальное окно предрегистрации -->
-  <div class="modal-backdrop" id="preregModal">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closePrereg()">✕</button>
+  <!-- Модальное окно -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal()">✕</button>
 
-      <div id="preregFormBox">
+      <!-- Шаг 1: Почта и пароль -->
+      <div id="stepRegister">
         <h3>Предрегистрация</h3>
-        <p>Оставь свой контакт, чтобы получить уведомление о выходе лаунчера и забрать стартовые награды.</p>
-
-        <form id="preregForm" onsubmit="submitPrereg(event)">
-          <div class="form-group">
-            <label>Email или @Telegram</label>
-            <input type="text" id="contactInput" class="form-input" placeholder="например: @username или mail@bk.ru" required />
+        <p>Создай единый аккаунт для игры и лаунчера. На почту придёт код подтверждения.</p>
+        <div class="status-msg" id="regStatus"></div>
+        <div class="field">
+          <label>Настоящий Email</label>
+          <input type="email" id="regEmail" placeholder="name@example.com" required />
+        </div>
+        <div class="field">
+          <label>Пароль (минимум 6 символов)</label>
+          <input type="password" id="regPassword" placeholder="••••••••" required />
+        </div>
+        <div class="field">
+          <label>Где планируешь играть?</label>
+          <div class="plat-group">
+            <button type="button" class="plat-btn active" onclick="selectPlat('ПК (Windows)', this)">ПК (Windows)</button>
+            <button type="button" class="plat-btn" onclick="selectPlat('VR Шлем', this)">VR Шлем</button>
           </div>
-
-          <div class="form-group">
-            <label>Где планируешь играть?</label>
-            <div class="platform-row">
-              <button type="button" class="plat-btn selected" onclick="selectPlatform('ПК (Windows)', this)">ПК (Windows)</button>
-              <button type="button" class="plat-btn" onclick="selectPlatform('VR Шлем', this)">VR Шлем</button>
-            </div>
-            <input type="hidden" id="platformInput" value="ПК (Windows)" />
-          </div>
-
-          <button type="submit" id="submitBtn" class="submit-btn">Зарегистрироваться</button>
-        </form>
+        </div>
+        <button class="btn" style="width:100%" id="btnSendCode" onclick="handleRegister()">Получить код на почту</button>
       </div>
 
-      <div class="success-msg" id="preregSuccess">
-        <h4>Ты в списке Искателей!</h4>
-        <p>Заявка принята. Как только лаунчер патча 1.0 станет доступен для скачивания, мы сразу сообщим тебе.</p>
-        <button onclick="closePrereg()" class="btn-secondary" style="margin-top: 10px;">Отлично</button>
+      <!-- Шаг 2: Ввод кода из письма -->
+      <div id="stepVerify" style="display:none">
+        <h3>Подтверждение почты</h3>
+        <p>Мы отправили код на <strong id="targetEmailText" style="color:var(--gold)"></strong>. Проверь «Входящие» или «Спам».</p>
+        <div class="status-msg" id="verifyStatus"></div>
+        <div class="field">
+          <label>Код подтверждения из письма</label>
+          <input type="text" id="otpCode" class="otp-input" maxlength="8" placeholder="123456" />
+        </div>
+        <button class="btn" style="width:100%; margin-bottom:10px" id="btnVerifyCode" onclick="handleVerify()">Подтвердить регистрацию</button>
+        <button class="btn btn-outline" style="width:100%; padding:8px" onclick="resetToStep1()">Изменить почту</button>
+      </div>
+
+      <!-- Шаг 3: Успех -->
+      <div id="stepSuccess" style="display:none; text-align:center">
+        <div style="font-size:2.6rem; color:var(--gold); margin-bottom:10px">✦</div>
+        <h3>Ты в списке Искателей!</h3>
+        <p>Аккаунт подтверждён и записан в базу. Этот же логин и пароль подойдут для входа в лаунчер патча 1.0!</p>
+        <button class="btn" style="width:100%" onclick="closeModal()">Отлично</button>
       </div>
     </div>
   </div>
 
   <script>
-    // --- НАСТОЯЩАЯ ПРЕДРЕГИСТРАЦИЯ И ЖИВОЙ СЧЁТЧИК ---
-    var FORMSPREE_URL = 'https://formspree.io/f/xrpkoaek';
-    var COUNTER_GET = 'https://abacus.jasoncameron.dev/get/gran_bezmolviya_savlikcevv/prereg';
-    var COUNTER_HIT = 'https://abacus.jasoncameron.dev/hit/gran_bezmolviya_savlikcevv/prereg';
+    // 1. Подключение Supabase
+    const SUPABASE_URL = 'https://zlisthxlqthscstqdqpo.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_qQveAqeNpwoR2DdhqTIXIA_-wye_mvK';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    function updateCounterDisplay(val) {
-      var num = parseInt(val, 10) || 0;
-      document.getElementById('counterVal').textContent = num;
-      localStorage.setItem('gb_cached_count', String(num));
+    let selectedPlatform = 'ПК (Windows)';
+    let pendingEmail = '';
+
+    async function loadRealCount() {
+      const el = document.getElementById('seekerCount');
+      const { count, error } = await sb
+        .from('preregistrations')
+        .select('*', { count: 'exact', head: true });
+      el.textContent = (!error && count !== null) ? count : 0;
     }
 
-    var cached = localStorage.getItem('gb_cached_count');
-    if (cached) {
-      document.getElementById('counterVal').textContent = cached;
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+    function selectPlat(plat, btn) {
+      selectedPlatform = plat;
+      document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function showMsg(id, text, isErr) {
+      const box = document.getElementById(id);
+      box.textContent = text;
+      box.className = 'status-msg ' + (isErr ? 'err' : 'ok');
     }
 
-    fetch(COUNTER_GET)
-      .then(function(res) {
-        if (!res.ok) throw new Error('not found');
-        return res.json();
-      })
-      .then(function(data) {
-        if (typeof data.value === 'number') {
-          updateCounterDisplay(data.value);
-        }
-      })
-      .catch(function() {});
+    async function handleRegister() {
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const btn = document.getElementById('btnSendCode');
 
-    function openPrereg() {
-      document.getElementById('preregModal').classList.add('open');
-      document.getElementById('preregFormBox').style.display = 'block';
-      document.getElementById('preregSuccess').style.display = 'none';
-      var submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Зарегистрироваться';
-    }
-
-    function closePrereg() {
-      document.getElementById('preregModal').classList.remove('open');
-    }
-
-    function selectPlatform(plat, btn) {
-      document.getElementById('platformInput').value = plat;
-      var btns = document.querySelectorAll('.plat-btn');
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.remove('selected');
+      if (!email || !email.includes('@')) {
+        return showMsg('regStatus', 'Введи корректный адрес электронной почты.', true);
       }
-      btn.classList.add('selected');
+      if (password.length < 6) {
+        return showMsg('regStatus', 'Пароль должен быть не короче 6 символов.', true);
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Отправка кода...';
+
+      const { data, error } = await sb.auth.signUp({
+        email: email,
+        password: password,
+        options: { data: { platform: selectedPlatform } }
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Получить код на почту';
+
+      if (error) {
+        return showMsg('regStatus', 'Ошибка: ' + error.message, true);
+      }
+
+      if (data.user && data.user.identities && data.user.identities.length === 0) {
+        return showMsg('regStatus', 'Эта почта уже зарегистрирована в списке Искателей!', true);
+      }
+
+      pendingEmail = email;
+      document.getElementById('targetEmailText').textContent = email;
+      document.getElementById('stepRegister').style.display = 'none';
+      document.getElementById('stepVerify').style.display = 'block';
     }
 
-    function submitPrereg(e) {
-      e.preventDefault();
-      var contact = document.getElementById('contactInput').value;
-      var platform = document.getElementById('platformInput').value;
-      var submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Отправка...';
+    async function handleVerify() {
+      const token = document.getElementById('otpCode').value.trim();
+      const btn = document.getElementById('btnVerifyCode');
 
-      fetch(FORMSPREE_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ contact: contact, platform: platform })
-      })
-      .then(function() {
-        var current = parseInt(document.getElementById('counterVal').textContent, 10) || 0;
-        updateCounterDisplay(current + 1);
+      if (token.length < 6) {
+        return showMsg('verifyStatus', 'Введи полный код из письма.', true);
+      }
 
-        fetch(COUNTER_HIT)
-          .then(function(res) { return res.json(); })
-          .then(function(data) {
-            if (typeof data.value === 'number') {
-              updateCounterDisplay(data.value);
-            }
-          })
-          .catch(function() {});
+      btn.disabled = true;
+      btn.textContent = 'Проверка...';
 
-        document.getElementById('contactInput').value = '';
-        document.getElementById('preregFormBox').style.display = 'none';
-        document.getElementById('preregSuccess').style.display = 'block';
-      })
-      .catch(function() {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Зарегистрироваться';
-        alert('Не удалось отправить заявку. Проверь соединение с интернетом и попробуй снова.');
+      const { data, error } = await sb.auth.verifyOtp({
+        email: pendingEmail,
+        token: token,
+        type: 'signup'
+      });
+
+      if (error) {
+        btn.disabled = false;
+        btn.textContent = 'Подтвердить регистрацию';
+        return showMsg('verifyStatus', 'Неверный или просроченный код. Проверь письмо.', true);
+      }
+
+      if (data.user) {
+        await sb.from('preregistrations').upsert({
+          id: data.user.id,
+          email: pendingEmail,
+          platform: selectedPlatform
+        });
+      }
+
+      await loadRealCount();
+      document.getElementById('stepVerify').style.display = 'none';
+      document.getElementById('stepSuccess').style.display = 'block';
+    }
+
+    function resetToStep1() {
+      document.getElementById('stepVerify').style.display = 'none';
+      document.getElementById('stepRegister').style.display = 'block';
+    }
+
+    // 2. Генерация 60 ячеек галереи
+    let currentOrder = 'asc';
+    function renderGallery() {
+      const grid = document.getElementById('charGrid');
+      grid.innerHTML = '';
+      const ids = Array.from({ length: 60 }, (_, i) => i + 1);
+      if (currentOrder === 'desc') ids.reverse();
+      ids.forEach(num => {
+        const div = document.createElement('div');
+        div.className = 'char-slot';
+        div.innerHTML = `<div class="lock-icon">🔒</div><div class="slot-num">#${String(num).padStart(2, '0')}</div><div class="slot-name">Засекречено<br>Скоро в Разломе</div>`;
+        grid.appendChild(div);
       });
     }
-
-    // --- ГАЛЕРЕЯ ПЕРСОНАЖЕЙ ---
-    var rarityLabels = {
-      rare: 'Редкий',
-      leg: 'Лег',
-      myth: 'Миф',
-      limit: 'Лимит',
-      secret: '???'
-    };
-
-    var rarityRank = {
-      rare: 1,
-      leg: 2,
-      myth: 3,
-      limit: 4,
-      secret: 5
-    };
-
-    var customSlots = {
-      1: { name: 'Странник Грани', role: 'Главный герой • Мечник', rarity: 'leg', img: '', locked: true },
-      2: { name: 'Стартовый герой #2', role: 'Патч 1.0', rarity: 'rare', img: '', locked: true },
-      3: { name: 'Ивентовый герой #1', role: 'Патч 1.0', rarity: 'myth', img: '', locked: true },
-      4: { name: 'Серафима', role: 'Патч 2.0 / 3.0', rarity: 'limit', img: '', locked: true },
-      60: { name: 'Засекречено', role: 'Данные скрыты', rarity: 'secret', img: '', locked: true }
-    };
-
-    var pattern = ['rare', 'rare', 'leg', 'rare', 'myth', 'rare', 'leg', 'limit', 'myth', 'secret'];
-    var allSlots = [];
-
-    for (var i = 1; i <= 60; i++) {
-      if (customSlots[i]) {
-        allSlots.push({
-          id: i,
-          name: customSlots[i].name,
-          role: customSlots[i].role,
-          rarity: customSlots[i].rarity,
-          img: customSlots[i].img,
-          locked: customSlots[i].locked
-        });
-      } else {
-        var r = pattern[(i - 1) % pattern.length];
-        allSlots.push({
-          id: i,
-          name: r === 'secret' ? '???' : 'Неизвестный резонатор',
-          role: 'Слот #' + i,
-          rarity: r,
-          img: '',
-          locked: true
-        });
-      }
-    }
-
-    var currentFilter = 'all';
-
-    function setFilter(rarity, btn) {
-      currentFilter = rarity;
-      var btns = document.querySelectorAll('.filter-btn');
-      for (var j = 0; j < btns.length; j++) {
-        btns[j].classList.remove('active');
-      }
+    function sortChars(val) { currentOrder = val; renderGallery(); }
+    function filterChars(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderGallery();
     }
 
-    function renderGallery() {
-      var grid = document.getElementById('galleryGrid');
-      var sortMode = document.getElementById('sortSelect').value;
-
-      var list = allSlots.filter(function(item) {
-        return currentFilter === 'all' || item.rarity === currentFilter;
-      });
-
-      if (sortMode === 'unlocked-first') {
-        list.sort(function(a, b) { return (a.locked ? 1 : 0) - (b.locked ? 1 : 0) || a.id - b.id; });
-      } else if (sortMode === 'rarity-desc') {
-        list.sort(function(a, b) { return rarityRank[b.rarity] - rarityRank[a.rarity] || a.id - b.id; });
-      } else if (sortMode === 'rarity-asc') {
-        list.sort(function(a, b) { return rarityRank[a.rarity] - rarityRank[b.rarity] || a.id - b.id; });
-      } else {
-        list.sort(function(a, b) { return a.id - b.id; });
-      }
-
-      var html = '';
-      for (var k = 0; k < list.length; k++) {
-        var item = list[k];
-        var lockedClass = item.locked ? ' is-locked' : '';
-        var imgHtml = item.img ? '<img src="' + item.img + '" alt="' + item.name + '">' : '';
-        var lockHtml = item.locked
-          ? '<div class="lock-overlay"><div class="lock-emoji">🔒</div><span class="slot-num">#' + item.id + '</span></div>'
-          : '';
-
-        html += '<div class="char-card ' + item.rarity + lockedClass + '">' +
-                  '<div class="char-img-box">' +
-                    '<span class="rarity-badge">' + rarityLabels[item.rarity] + '</span>' +
-                    imgHtml +
-                    lockHtml +
-                  '</div>' +
-                  '<div class="char-info">' +
-                    '<div class="char-role">' + item.role + '</div>' +
-                    '<h3>' + item.name + '</h3>' +
-                  '</div>' +
-                '</div>';
-      }
-      grid.innerHTML = html;
+    // 3. Золотые искры Разлома на фоне (как в лаунчере)
+    const canvas = document.getElementById('riftParticles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 38; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.8,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.6 + 0.2,
+        gold: Math.random() > 0.3
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold ? `rgba(243, 210, 122, ${p.alpha})` : `rgba(56, 189, 248, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 4. Плавное появление секций при прокрутке
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(sec => observer.observe(sec));
 
     renderGallery();
+    loadRealCount();
   </script>
-
 </body>
 </html>
