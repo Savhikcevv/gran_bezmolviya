@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Грань Безмолвия — Официальный сайт игры</title>
+  <meta name="description" content="Грань Безмолвия (Edge of Silence) — динамичная 3D аниме экшен-RPG с тактическими комбо и системой резонанса героев для ПК и VR. Открыта предрегистрация на патч 1.0!" />
+  <meta property="og:title" content="Грань Безмолвия (Edge of Silence) — Предрегистрация" />
+  <meta property="og:description" content="Шаг за пределы Разлома. Присоединяйся к предрегистрации на патч 1.0 для ПК и VR и забирай стартовые награды!" />
+  <meta property="og:image" content="bg.jpg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(15, 22, 38, 0.74);
+      --border: rgba(243, 210, 122, 0.25);
+      --gold: #f3d27a;
+      --gold-dark: #c9a145;
+      --purple: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.35);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    .bg-fixed {
+      position: fixed; inset: 0; z-index: -3;
+      background: linear-gradient(to bottom, rgba(7,10,18,0.48), rgba(7,10,18,0.94)), url('bg.jpg') center/cover no-repeat;
+      animation: bgPulse 18s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+    #riftParticles {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 6%;
+      background: rgba(7, 10, 18, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .logo img { width: 36px; height: 36px; border-radius: 8px; }
+    .logo-title { font-weight: 800; letter-spacing: 1px; color: var(--gold); font-size: 1.1rem; }
+    .logo-sub { font-size: 0.7rem; letter-spacing: 2px; color: var(--muted); display: block; }
+    nav { display: flex; gap: 24px; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
+    nav a:hover { color: var(--gold); }
+    .btn {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #070a12; font-weight: 700; border: none;
+      padding: 12px 26px; border-radius: 10px; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      transform: skewX(-20deg); transition: 0.6s;
+    }
+    .btn:hover::after { left: 150%; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(243, 210, 122, 0.35); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      background: rgba(255,255,255,0.06); color: var(--gold);
+      border: 1px solid var(--border); backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover { background: rgba(243, 210, 122, 0.14); }
+    .seeker-badge {
+      padding: 10px 18px; border-radius: 10px;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac; font-weight: 700; font-size: 0.9rem; display: none;
+    }
+    .hero {
+      min-height: 85vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 60px 20px;
+    }
+    .badge {
+      padding: 6px 16px; border-radius: 999px;
+      background: rgba(243, 210, 122, 0.12); border: 1px solid var(--border);
+      color: var(--gold); font-size: 0.85rem; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 800;
+      background: linear-gradient(to right, #fff, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.1rem; margin-bottom: 26px; }
+    .counter-box {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 12px 28px; border-radius: 14px; backdrop-filter: blur(12px);
+      margin-bottom: 28px; font-size: 1.05rem;
+    }
+    .counter-box strong { color: #4ade80; font-size: 1.35rem; margin: 0 6px; text-shadow: 0 0 12px rgba(74, 222, 128, 0.4); }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    section { padding: 80px 6%; max-width: 1280px; margin: 0 auto; }
+    .sec-head { text-align: center; margin-bottom: 44px; }
+    .sec-head h2 { font-size: 2.1rem; color: var(--gold); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); }
+
+    /* BATTLE PASS REWARDS TRACK */
+    .bp-wrapper {
+      background: rgba(11, 17, 30, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .bp-top-info {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+    }
+    .bp-current { font-size: 1rem; color: var(--text); }
+    .bp-current span { color: var(--gold); font-weight: 800; font-size: 1.2rem; }
+    .bp-next { font-size: 0.9rem; color: var(--muted); }
+    .bp-next strong { color: var(--accent); }
+
+    .bp-track-area { position: relative; margin: 16px 0 28px; padding: 0 10%; }
+    .bp-bar-bg {
+      height: 10px; width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px; position: relative; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .bp-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #c9a145, #f3d27a, #fff3c4);
+      box-shadow: 0 0 16px rgba(243, 210, 122, 0.75);
+      border-radius: 999px;
+      transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bp-nodes {
+      position: absolute; top: 50%; left: 10%; right: 10%;
+      transform: translateY(-50%);
+      display: flex; justify-content: space-between; pointer-events: none;
+    }
+    .bp-node {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #0d1424; border: 2px solid rgba(243, 210, 122, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; color: var(--muted); transition: 0.4s;
+    }
+    .bp-node.reached {
+      background: var(--gold); border-color: #fff; color: #070a12;
+      font-weight: 900; box-shadow: 0 0 16px var(--gold);
+    }
+
+    .bp-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    }
+    @media (max-width: 980px) {
+      .bp-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+      .bp-track-area { display: none; }
+    }
+    .bp-card {
+      background: rgba(16, 24, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; text-align: center;
+      cursor: pointer; transition: 0.25s; position: relative;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .bp-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(243, 210, 122, 0.2);
+    }
+    .bp-card.unlocked {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(243, 210, 122, 0.14), rgba(16, 24, 42, 0.92));
+      box-shadow: 0 0 24px rgba(243, 210, 122, 0.18);
+    }
+    .bp-goal-tag {
+      font-size: 0.78rem; font-weight: 700; color: var(--gold);
+      background: rgba(243, 210, 122, 0.12); padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 12px;
+    }
+    .bp-icon-box {
+      width: 108px; height: 108px; border-radius: 14px;
+      background: radial-gradient(circle, rgba(243, 210, 122, 0.16), rgba(7, 10, 18, 0.9));
+      border: 1px solid rgba(243, 210, 122, 0.35);
+      margin-bottom: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .bp-icon-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .bp-icon-fallback {
+      font-size: 2.2rem; color: var(--gold);
+    }
+    .bp-card h4 { font-size: 1rem; color: #fff; margin-bottom: 6px; line-height: 1.3; }
+    .bp-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; flex-grow: 1; }
+    .bp-status {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
+      padding: 4px 10px; border-radius: 6px; width: 100%;
+      background: rgba(255, 255, 255, 0.05); color: var(--muted);
+    }
+    .bp-card.unlocked .bp-status {
+      background: rgba(243, 210, 122, 0.22); color: var(--gold);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px; backdrop-filter: blur(12px);
+      transition: 0.25s;
+    }
+    .card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .tag { font-size: 0.8rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+    .card h3 { margin-bottom: 10px; font-size: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* GALLERY */
+    .gallery-controls {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+      align-items: center; margin-bottom: 26px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--text); padding: 8px 16px; border-radius: 8px; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--gold); color: #070a12; font-weight: 700; }
+    select {
+      background: #0f1626; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px;
+    }
+    .char-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 16px;
+    }
+    .char-slot {
+      background: rgba(15, 22, 38, 0.65); border: 1px dashed rgba(243, 210, 122, 0.25);
+      border-radius: 14px; padding: 20px 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 275px; transition: 0.25s; position: relative; overflow: hidden;
+    }
+    .lock-icon { font-size: 1.8rem; margin-bottom: 8px; opacity: 0.75; }
+    .slot-num { font-size: 0.78rem; color: var(--gold); margin-bottom: 4px; }
+    .slot-name { font-size: 0.85rem; color: var(--muted); }
+
+    .char-slot.unlocked {
+      padding: 0; border-style: solid; cursor: pointer;
+      justify-content: flex-end; text-align: left;
+    }
+    .char-slot.rarity-5 {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(243, 210, 122, 0.22);
+    }
+    .char-slot.rarity-4 {
+      border-color: var(--purple);
+      box-shadow: 0 0 18px var(--purple-glow);
+    }
+    .char-slot.unlocked:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    .char-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center; z-index: 1;
+      transition: transform 0.4s ease;
+    }
+    .char-slot.unlocked:hover .char-img { transform: scale(1.06); }
+    .char-overlay {
+      position: relative; z-index: 2; width: 100%;
+      padding: 42px 14px 14px;
+      background: linear-gradient(to top, rgba(7, 10, 18, 0.96) 45%, transparent);
+    }
+    .char-meta { font-size: 0.72rem; color: var(--gold); font-weight: 700; letter-spacing: 0.5px; }
+    .rarity-4 .char-meta { color: #d8b4fe; }
+    .char-stars { font-size: 0.8rem; color: var(--gold); margin: 2px 0; }
+    .rarity-4 .char-stars { color: #c084fc; }
+    .char-title { font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .char-weapon { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* RELEASE 1.0 CURLY BRACE */
+    .release-brace-wrap {
+      grid-column: 1 / -1;
+      display: flex; flex-direction: column; align-items: center;
+      margin: 4px 0 14px;
+    }
+    .release-brace-svg {
+      width: 100%; max-width: 820px; height: 32px;
+      filter: drop-shadow(0 0 8px rgba(243, 210, 122, 0.5));
+    }
+    .release-brace-label {
+      margin-top: 4px; padding: 4px 18px; border-radius: 999px;
+      background: rgba(243, 210, 122, 0.14); border: 1px solid var(--gold);
+      color: var(--gold); font-weight: 800; font-size: 0.85rem; letter-spacing: 2px;
+    }
+
+    footer {
+      text-align: center; padding: 36px 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem; margin-top: 40px;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(10px); display: none; justify-content: center;
+      align-items: center; z-index: 100; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #0d1424; border: 1px solid var(--gold);
+      border-radius: 20px; max-width: 460px; width: 100%;
+      padding: 30px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.75);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal.wide { max-width: 680px; }
+    .close-modal {
+      position: absolute; top: 14px; right: 16px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border); border-radius: 8px; width: 32px; height: 32px;
+      color: var(--muted); font-size: 1.1rem; cursor: pointer; z-index: 10;
+    }
+    .close-modal:hover { color: #fff; border-color: var(--gold); }
+    .modal h3 { color: var(--gold); font-size: 1.45rem; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .field { margin-bottom: 16px; text-align: left; }
+    .field label { display: block; font-size: 0.85rem; color: var(--gold); margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: #fff; font-size: 1rem; outline: none;
+    }
+    .field input:focus { border-color: var(--gold); }
+    .plat-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .plat-btn {
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: var(--text); cursor: pointer; font-weight: 600;
+    }
+    .plat-btn.active { border-color: var(--gold); background: rgba(243, 210, 122, 0.18); color: var(--gold); }
+    .status-msg {
+      font-size: 0.88rem; margin-bottom: 14px; padding: 10px 12px;
+      border-radius: 8px; display: none;
+    }
+    .status-msg.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+    .status-msg.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
+
+    /* DOSSIER MODAL */
+    .dossier-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 620px) { .dossier-wrap { grid-template-columns: 1fr; } }
+    .dossier-portrait {
+      width: 100%; height: 290px; border-radius: 14px; object-fit: cover;
+      object-position: top center; border: 1px solid var(--gold);
+    }
+    .dossier-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pill {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 8px;
+      background: rgba(243, 210, 122, 0.12); border: 1px solid var(--border); color: var(--gold);
+    }
+    .skill-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .skill-box strong { color: var(--gold); font-size: 0.88rem; display: block; margin-bottom: 2px; }
+    .skill-box span { color: var(--muted); font-size: 0.85rem; }
+    .voice-btn {
+      width: 100%; margin-top: 8px; padding: 10px 14px; border-radius: 10px;
+      background: rgba(243, 210, 122, 0.1); border: 1px solid var(--gold);
+      color: var(--gold); font-weight: 600; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .voice-btn:hover { background: rgba(243, 210, 122, 0.2); }
+    @media (max-width: 768px) { nav a { display: none; } }
+
+    /* ==== КНОПКА ПРОФИЛЯ И ПЛАШКА В ШАПКЕ ==== */
+    .profile-icon-btn {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; padding: 0;
+      background: rgba(243, 210, 122, 0.08); border: 1px solid var(--border);
+      cursor: pointer; transition: 0.2s;
+    }
+    .profile-icon-btn:hover {
+      background: rgba(243, 210, 122, 0.18); transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(243, 210, 122, 0.3);
+    }
+    .profile-icon-btn svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .profile-plate {
+      display: none; align-items: center; gap: 10px;
+      padding: 5px 16px 5px 5px; border-radius: 999px; cursor: pointer;
+      background: linear-gradient(135deg, rgba(243, 210, 122, 0.16), rgba(201, 161, 69, 0.06));
+      border: 1px solid rgba(243, 210, 122, 0.45); transition: 0.2s;
+    }
+    .profile-plate:hover {
+      background: linear-gradient(135deg, rgba(243, 210, 122, 0.3), rgba(201, 161, 69, 0.14));
+      box-shadow: 0 0 24px rgba(243, 210, 122, 0.3); transform: translateY(-1px);
+    }
+    .profile-plate img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
+    .profile-plate .pp-name {
+      font-weight: 700; font-size: 0.85rem; color: var(--gold); line-height: 1.15;
+      max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .profile-plate .pp-uid { font-size: 0.68rem; color: var(--muted); letter-spacing: 1.5px; }
+
+    /* ==== ВКЛАДКИ АВТОРИЗАЦИИ ==== */
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      border-radius: 12px; padding: 5px; margin-bottom: 18px;
+    }
+    .auth-tab {
+      padding: 10px 8px; border: none; border-radius: 9px; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s;
+    }
+    .auth-tab:hover { color: var(--gold); }
+    .auth-tab.active { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #070a12; }
+    .auth-tab.active:hover { color: #070a12; }
+
+    /* ==== ЛИЧНЫЙ КАБИНЕТ ИСКАТЕЛЯ ==== */
+    .cabinet { max-width: 720px; padding: 0; overflow: hidden; }
+    .cab-hero { position: relative; padding: 34px 30px 26px; }
+    .cab-hero-bg { position: absolute; inset: 0; z-index: 0; transition: background 0.9s ease; }
+    .cab-hero::after {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to bottom, rgba(7, 10, 18, 0.18), rgba(13, 20, 36, 0.97));
+    }
+    .cab-hero-inner { position: relative; z-index: 2; display: flex; gap: 20px; align-items: center; }
+    .cab-avatar-wrap { position: relative; width: 86px; height: 86px; flex-shrink: 0; }
+    .cab-avatar {
+      width: 86px; height: 86px; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.8); position: relative; z-index: 2;
+    }
+    .cab-avatar-ring {
+      position: absolute; inset: -7px; border-radius: 50%;
+      border: 2px solid currentColor; animation: avatarPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes avatarPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 10px currentColor; }
+      50% { transform: scale(1.08); opacity: 0.25; box-shadow: 0 0 26px currentColor; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cab-avatar-ring, .cab-hero-bg, .bg-fixed { animation: none; } }
+    .cab-name { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+    .cab-status { font-size: 0.9rem; opacity: 0.9; font-style: italic; }
+    .cab-uid-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+    .cab-uid {
+      font-family: 'Consolas', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 2px;
+      color: #fff; background: rgba(0, 0, 0, 0.4); padding: 3px 10px;
+      border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .cab-uid-copy {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px; color: #fff; padding: 4px 10px; font-size: 0.72rem;
+      cursor: pointer; transition: 0.2s;
+    }
+    .cab-uid-copy:hover { background: rgba(243, 210, 122, 0.25); border-color: var(--gold); }
+    .cab-level { text-align: right; margin-left: auto; flex-shrink: 0; }
+    .cab-level-num { font-size: 2.2rem; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.65); }
+    .cab-level-label { font-size: 0.66rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; color: #fff; }
+    .cab-body { padding: 24px 30px 28px; max-height: 58vh; overflow-y: auto; }
+    .cab-section { margin-bottom: 24px; }
+    .cab-section h4 {
+      font-size: 0.76rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }
+    .cab-input {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-size: 0.95rem;
+    }
+    .cab-input:focus { outline: none; border-color: var(--gold); }
+    .cab-row { display: flex; gap: 10px; align-items: stretch; }
+    .cab-row .cab-input { flex: 1; min-width: 0; }
+    .btn-sm { padding: 10px 16px; font-size: 0.85rem; border-radius: 10px; white-space: nowrap; }
+    .avatar-pick { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .avatar-opt {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+      border: 2px solid transparent; cursor: pointer; transition: 0.2s;
+    }
+    .avatar-opt:hover { transform: scale(1.07); }
+    .avatar-opt.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(243, 210, 122, 0.5); }
+    .upload-label {
+      display: inline-flex; align-items: center; cursor: pointer;
+      background: transparent; border: 1px solid var(--border); border-radius: 999px;
+      padding: 9px 16px; color: var(--text); font-size: 0.82rem; transition: 0.2s;
+    }
+    .upload-label:hover { border-color: var(--gold); color: var(--gold); }
+    .fav-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .fav-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+      text-align: center; cursor: pointer; background: rgba(255, 255, 255, 0.03);
+      transition: 0.2s; font-size: 0.78rem; color: var(--text);
+    }
+    .fav-card img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 8px; margin-bottom: 6px; }
+    .fav-card.active { border-color: var(--gold); background: rgba(243, 210, 122, 0.1); box-shadow: 0 0 16px rgba(243, 210, 122, 0.22); }
+    .fav-card.active::after { content: '✦'; color: var(--gold); }
+    .safe-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .safe-slot {
+      border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+      text-align: center; background: rgba(255, 255, 255, 0.03); position: relative; transition: 0.25s;
+    }
+    .safe-slot img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; opacity: 0.5; filter: grayscale(0.85); }
+    .safe-slot.opened { border-color: var(--gold); box-shadow: 0 0 16px rgba(243, 210, 122, 0.28); }
+    .safe-slot.opened img { opacity: 1; filter: none; }
+    .safe-slot .safe-goal { font-size: 0.62rem; color: var(--muted); margin-top: 5px; line-height: 1.2; }
+    .safe-slot.opened .safe-goal { color: var(--gold); font-weight: 700; }
+    .safe-mark { position: absolute; top: 11px; right: 12px; font-size: 0.85rem; }
+    .cab-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sync-btn { width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; letter-spacing: 0.5px; }
+    .sync-btn:disabled { opacity: 0.65; cursor: default; transform: none; }
+    .cab-msg { font-size: 0.85rem; margin-top: 8px; min-height: 1.3em; color: var(--muted); }
+    .cab-msg.ok { color: #86efac; }
+    .cab-msg.err { color: #fca5a5; }
+
+    /* ==== БОКОВАЯ ПАНЕЛЬ СОЦСЕТЕЙ ==== */
+    .social-rail {
+      position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
+      z-index: 60; display: flex; flex-direction: column; gap: 12px;
+    }
+    .social-btn {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(15, 22, 38, 0.55); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); transition: 0.25s;
+    }
+    .social-btn:hover { transform: translateX(-5px); border-color: var(--gold); box-shadow: 0 0 20px rgba(243, 210, 122, 0.3); }
+    .social-btn svg { width: 22px; height: 22px; }
+
+    @media (max-width: 720px) {
+      .social-rail { top: auto; bottom: 84px; transform: none; }
+      .fav-pick, .safe-grid { grid-template-columns: repeat(2, 1fr); }
+      .cab-hero-inner { flex-wrap: wrap; }
+      .cab-level { margin-left: 0; text-align: left; }
+      .cab-body { max-height: 54vh; }
+    }
+  
+    /* ==== НОВОГОДНЕЕ ОФОРМЛЕНИЕ ==== */
+    #snowCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 900;
+    }
+    .ny-toggle {
+      position: fixed; left: 14px; bottom: 14px; z-index: 950;
+      width: 46px; height: 46px; border-radius: 14px; cursor: pointer; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(15, 22, 38, 0.55); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); transition: 0.25s;
+    }
+    .ny-toggle:hover { border-color: #9fe8ff; box-shadow: 0 0 20px rgba(56, 189, 248, 0.35); }
+    .ny-toggle svg { width: 22px; height: 22px; transition: 0.25s; }
+    .ny-toggle.off svg { opacity: 0.35; }
+
+    /* Гирлянда в шапке */
+    .ny-garland {
+      position: absolute; left: 0; right: 0; top: 0; height: 16px;
+      pointer-events: none; overflow: hidden; z-index: 3;
+    }
+    .ny-garland::before {
+      content: ''; position: absolute; top: 2px; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(243, 210, 122, 0.4) 8%, rgba(243, 210, 122, 0.4) 92%, transparent);
+    }
+    .ny-garland::after, .ny-garland i::after {
+      content: ''; position: absolute; top: 5px; left: 0; right: 0; height: 14px;
+      background-image:
+        radial-gradient(circle 3px, #ff6b6b 55%, rgba(255, 107, 107, 0) 70%),
+        radial-gradient(circle 7px, rgba(255, 107, 107, 0.3) 30%, rgba(255, 107, 107, 0) 70%);
+      background-size: 12vw 6px, 12vw 14px;
+      background-position: 0 0, 0 -3px;
+      animation: nyTwinkle 1.8s ease-in-out infinite;
+    }
+    .ny-garland i { position: absolute; inset: 0; display: block; }
+    .ny-garland i::after {
+      background-image:
+        radial-gradient(circle 3px, #ffd166 55%, rgba(255, 209, 102, 0) 70%),
+        radial-gradient(circle 7px, rgba(255, 209, 102, 0.3) 30%, rgba(255, 209, 102, 0) 70%);
+      background-position: 6vw 0, 6vw -3px;
+      animation: nyTwinkle 1.8s ease-in-out infinite 0.9s;
+    }
+    @keyframes nyTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* Морозная кромка и огоньки на модальных окнах */
+    .modal::before {
+      content: ''; position: absolute; top: 0; left: 16px; right: 16px; height: 12px;
+      pointer-events: none; z-index: 1;
+      background-image:
+        radial-gradient(circle 2.5px, #9fe8ff 55%, rgba(159, 232, 255, 0) 70%),
+        radial-gradient(circle 2.5px, #ffd166 55%, rgba(255, 209, 102, 0) 70%);
+      background-size: 42px 5px, 42px 5px;
+      background-position: 0 3px, 21px 3px;
+      animation: nyTwinkle 2.2s ease-in-out infinite;
+    }
+
+    /* Новогодний чип в hero */
+    .ny-chip {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px;
+      padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; letter-spacing: 1.2px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.12));
+      border: 1px solid rgba(159, 232, 255, 0.35); color: #9fe8ff;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.15);
+    }
+    .ny-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .ny-chip b { color: #ffffff; font-weight: 700; letter-spacing: 0.5px; }
+
+    /* Снежинка у заголовков секций */
+    .sec-head h2::before { content: '❅ '; color: #9fe8ff; text-shadow: 0 0 14px rgba(56, 189, 248, 0.55); }
+
+    /* Снежная шапка и сугроб на шкале Battle Pass */
+    .bp-wrapper { position: relative; }
+    .bp-wrapper::before {
+      content: ''; position: absolute; top: -7px; left: 6%; right: 6%; height: 18px;
+      border-radius: 50% 50% 40% 40% / 90% 90% 20% 20%;
+      background: linear-gradient(180deg, rgba(240, 248, 255, 0.8), rgba(240, 248, 255, 0.04));
+      filter: blur(0.5px); opacity: 0.75; pointer-events: none; z-index: 2;
+    }
+    .bp-wrapper::after {
+      content: ''; position: absolute; bottom: -9px; left: 4%; right: 4%; height: 16px;
+      border-radius: 50% / 60% 60% 100% 100%;
+      background: linear-gradient(0deg, rgba(226, 242, 255, 0.4), rgba(226, 242, 255, 0));
+      filter: blur(2px); pointer-events: none;
+    }
+    .bp-node { text-shadow: 0 0 8px rgba(159, 232, 255, 0.4); }
+
+    /* Зимнее небо и сугроб в кабинете Искателя */
+    .cab-hero::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.55; z-index: 1;
+      background-image:
+        radial-gradient(circle 2px, rgba(255, 255, 255, 0.9) 60%, transparent 61%),
+        radial-gradient(circle 1.4px, rgba(255, 255, 255, 0.8) 60%, transparent 61%),
+        radial-gradient(circle 1px, rgba(255, 255, 255, 0.7) 60%, transparent 61%);
+      background-size: 52px 52px, 78px 78px, 110px 110px;
+      animation: cabSnowFall 10s linear infinite;
+    }
+    @keyframes cabSnowFall {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 26px 520px, 39px 780px, -18px 1100px; }
+    }
+    .cab-hero::before {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
+      z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(60% 100% at 20% 100%, rgba(226, 242, 255, 0.26), transparent 70%),
+        radial-gradient(50% 100% at 75% 100%, rgba(226, 242, 255, 0.18), transparent 70%);
+    }
+
+    /* Морозные блики на плашке профиля и логотипе */
+    .profile-plate:hover { border-color: #9fe8ff; box-shadow: 0 0 22px rgba(56, 189, 248, 0.28); }
+    .pp-uid::before { content: '❅ '; color: #9fe8ff; }
+    .logo-title::after { content: ' ❅'; color: #9fe8ff; text-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+
+    /* Снежные шапки на кнопках соцсетей */
+    .social-rail .social-btn { position: relative; }
+    .social-rail .social-btn::before {
+      content: ''; position: absolute; top: -4px; left: 9px; right: 9px; height: 7px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(214, 236, 255, 0.5));
+      pointer-events: none;
+    }
+    .social-rail::after {
+      content: '❅'; position: absolute; top: -34px; left: 50%;
+      transform: translateX(-50%) rotate(10deg);
+      color: #9fe8ff; opacity: 0.85; font-size: 20px;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+
+    /* Приветствие у футера */
+    .ny-footer-note {
+      text-align: center; color: #9fe8ff; font-size: 0.9rem;
+      letter-spacing: 1px; opacity: 0.85; padding: 0 20px; margin-top: -16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ny-garland::after, .ny-garland i::after, .modal::before, .cab-hero::after { animation: none; }
+    }
+</style>
+</head>
+<body>
+  <div class="bg-fixed"></div>
+  <canvas id="riftParticles"></canvas>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header>
+  <div class="ny-garland" aria-hidden="true"><i></i></div>
+    <a href="#" class="logo">
+      <img src="favicon.png" alt="Logo" />
+      <div>
+        <span class="logo-title">ГРАНЬ БЕЗМОЛВИЯ</span>
+        <span class="logo-sub">EDGE OF SILENCE</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#rewards">Награды</a>
+      <a href="#about">Об игре</a>
+      <a href="#gallery">Галерея персонажей</a>
+      <a href="#news">Новости</a>
+      <button class="btn" id="headerRegBtn" onclick="openModal()">Предрегистрация</button>
+      <button class="profile-icon-btn" id="headerLoginBtn" onclick="openLoginModal()" title="Вход в аккаунт" aria-label="Вход в аккаунт">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>
+      </button>
+      <div class="profile-plate" id="headerProfilePlate" onclick="openCabinet()" title="Личный кабинет Искателя">
+        <img id="plateAvatar" src="char1.png" alt="Аватар" />
+        <div>
+          <div class="pp-name" id="plateName">Искатель</div>
+          <div class="pp-uid" id="plateUid">ID: 000000000</div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="ny-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>
+        <span>Зимний сезон • Разлом замело снегом • До 2027 года: <b id="nyCountdown">—</b></span>
+      </div>
+      <div class="badge">Патч 1.0 • Открыта предрегистрация</div>
+      <h1>Шаг за пределы Разлома</h1>
+      <p>Динамичная аниме экшен-RPG с тактическими комбо, исследованием аномальных зон и системой резонанса героев. Доступно на ПК и в VR.</p>
+      <div class="counter-box">
+        Уже зарегистрировались: <strong id="seekerCount">...</strong> Искателей
+      </div>
+      <div class="hero-actions">
+        <button class="btn" onclick="openModal()">Предрегистрация</button>
+        <a href="#rewards" class="btn btn-outline">Боевой пропуск наград</a>
+      </div>
+    </section>
+
+    <section id="rewards">
+      <div class="sec-head">
+        <h2>Шкала наград предрегистрации</h2>
+        <p>Каждый подтверждённый Искатель продвигает общую шкалу и открывает награды для всех на старте патча 1.0</p>
+      </div>
+
+      <div class="bp-wrapper">
+        <div class="bp-top-info">
+          <div class="bp-current">Текущий прогресс: <span id="bpCountText">0</span> Искателей</div>
+          <div class="bp-next" id="bpNextText">До следующей награды: <strong>100 Искателей</strong></div>
+        </div>
+
+        <div class="bp-track-area">
+          <div class="bp-bar-bg">
+            <div class="bp-bar-fill" id="bpBarFill"></div>
+          </div>
+          <div class="bp-nodes">
+            <div class="bp-node" id="node-1">1</div>
+            <div class="bp-node" id="node-2">2</div>
+            <div class="bp-node" id="node-3">3</div>
+            <div class="bp-node" id="node-4">4</div>
+            <div class="bp-node" id="node-5">5</div>
+          </div>
+        </div>
+
+        <div class="bp-grid" id="bpGrid"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-head">
+        <h2>Особенности мира</h2>
+        <p>Что ждёт тебя на Грани Безмолвия</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Боевая система</span>
+          <h3>Молниеносные комбо и рывки</h3>
+          <p>Мгновенные уклонения из стойки, воздушные выпады и комбинации стихийных навыков без задержек.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Резонанс</span>
+          <h3>Честная система призыва</h3>
+          <p>Собирай отряд уникальных героев всего за 100 кристаллов за призыв и открывай их сюжетные главы.</p>
+        </div>
+        <div class="card">
+          <span class="tag">ПК и VR</span>
+          <h3>Полное погружение</h3>
+          <p>Играй с классическим управлением от третьего лица на ПК или переносись в мир Разлома в VR-шлеме.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="sec-head">
+        <h2>Галерея персонажей</h2>
+        <p>Архив резонаторов мира «Грань Безмолвия» (60 ячеек)</p>
+      </div>
+      <div class="gallery-controls">
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterChars('all', this)">Все (60)</button>
+          <button class="filter-btn" onclick="filterChars('unlocked', this)">Релиз 1.0 (4)</button>
+          <button class="filter-btn" onclick="filterChars('5', this)">5★ (2)</button>
+          <button class="filter-btn" onclick="filterChars('4', this)">4★ (2)</button>
+          <button class="filter-btn" onclick="filterChars('locked', this)">??? (56)</button>
+        </div>
+        <select onchange="sortChars(this.value)">
+          <option value="asc">Сортировка: По порядку (#1 — #60)</option>
+          <option value="desc">Сортировка: С конца (#60 — #1)</option>
+        </select>
+      </div>
+      <div class="char-grid" id="charGrid"></div>
+    </section>
+
+    <section id="news">
+      <div class="sec-head">
+        <h2>Дневник разработки</h2>
+        <p>Последние новости проекта</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Патч 0.1.0</span>
+          <h3>Запуск официального сайта и предрегистрации</h3>
+          <p>Открыта предварительная запись с подтверждением аккаунта для первых Искателей перед релизом версии 1.0.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Анимация и графика</span>
+          <h3>Переход на живой захват движений</h3>
+          <p>Внедряем плавную боевую пластику и живую мимику персонажей для сюжетных кат-сцен.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Проект «Грань Безмолвия». Все права защищены.</footer>
+  <div class="ny-footer-note">❅ Пусть этот Новый год принесёт тебе легендарные дропы, Искатель. До встречи в 2027-м! ❅</div>
+
+  <!-- МОДАЛКА РЕГИСТРАЦИИ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal()">✕</button>
+
+      <div class="auth-tabs" id="authTabs">
+        <button class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">Предрегистрация</button>
+        <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">Вход в аккаунт</button>
+      </div>
+
+      <div id="stepRegister">
+        <h3>Предрегистрация</h3>
+        <p>Создай единый аккаунт для игры и лаунчера. На почту придёт письмо со ссылкой подтверждения.</p>
+        <div id="regStatus" class="status-msg"></div>
+        <div class="field">
+          <label>Настоящий Email</label>
+          <input type="email" id="regEmail" placeholder="example@mail.ru" required />
+        </div>
+        <div class="field">
+          <label>Пароль (минимум 6 символов)</label>
+          <input type="password" id="regPassword" placeholder="Придумай пароль" required />
+        </div>
+        <div class="field">
+          <label>Где планируешь играть?</label>
+          <div class="plat-group">
+            <button type="button" class="plat-btn active" onclick="selectPlat('ПК (Windows)', this)">ПК (Windows)</button>
+            <button type="button" class="plat-btn" onclick="selectPlat('VR Шлем', this)">VR Шлем</button>
+          </div>
+        </div>
+        <button class="btn" style="width:100%" id="btnSendMail" onclick="handleRegister()">Отправить письмо подтверждения</button>
+      </div>
+
+      <div id="stepVerify" style="display:none;">
+        <h3>Подтверди почту</h3>
+        <p>Мы отправили письмо на <strong id="targetEmailText" style="color:var(--gold)"></strong>. Перейди по ссылке внутри письма (если нет во «Входящих» — проверь папку <strong>«Спам»</strong>), а затем нажми кнопку ниже.</p>
+        <div id="verifyStatus" class="status-msg"></div>
+        <button class="btn" style="width:100%" id="btnCheckVerify" onclick="checkVerification()">Я подтвердил почту — завершить</button>
+        <button type="button" class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="resetToStep1()">Указать другую почту</button>
+      </div>
+
+      <div id="stepSuccess" style="display:none; text-align:center;">
+        <div style="font-size:3rem; margin-bottom:10px; color:var(--gold);">✦</div>
+        <h3>Ты в списке Искателей!</h3>
+        <p>Почта подтверждена, а твой вклад уже сдвинул шкалу наград предрегистрации. Этот логин и пароль подойдут для входа в лаунчер патча 1.0!</p>
+        <button class="btn" style="width:100%" onclick="closeModal()">Отлично</button>
+      </div>
+
+      <div id="stepLogin" style="display:none;">
+        <h3>Вход в аккаунт</h3>
+        <p>Войди в аккаунт Искателя, чтобы открыть Личный кабинет и продолжить синхронизацию.</p>
+        <div id="loginStatus" class="status-msg"></div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="example@mail.ru" />
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" id="loginPassword" placeholder="Твой пароль" />
+        </div>
+        <button class="btn" style="width:100%" id="btnLogin" onclick="handleLogin()">Войти в аккаунт</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЛИЧНЫЙ КАБИНЕТ ИСКАТЕЛЯ -->
+  <div class="modal-overlay" id="cabinetOverlay" onclick="if(event.target===this) closeCabinet()">
+    <div class="modal cabinet">
+      <button class="close-modal" onclick="closeCabinet()">✕</button>
+      <div class="cab-hero">
+        <div class="cab-hero-bg" id="cabHeroBg"></div>
+        <div class="cab-hero-inner">
+          <div class="cab-avatar-wrap">
+            <div class="cab-avatar-ring" id="cabRing"></div>
+            <img class="cab-avatar" id="cabAvatar" src="char1.png" alt="Аватар Искателя" />
+          </div>
+          <div style="min-width:0;">
+            <div class="cab-name" id="cabName">Искатель</div>
+            <div class="cab-status" id="cabStatus">Статус не задан</div>
+            <div class="cab-uid-row">
+              <span class="cab-uid" id="cabUid">000000000</span>
+              <button class="cab-uid-copy" onclick="copyUid()">Копировать ID</button>
+            </div>
+          </div>
+          <div class="cab-level">
+            <div class="cab-level-num" id="cabLevel">1</div>
+            <div class="cab-level-label">Уровень резонанса</div>
+          </div>
+        </div>
+      </div>
+      <div class="cab-body">
+        <div class="cab-section">
+          <h4>Ежедневная синхронизация</h4>
+          <button class="btn sync-btn" id="syncBtn" onclick="syncToday()">✦ Синхронизироваться сегодня</button>
+          <div class="cab-msg" id="syncMsg"></div>
+        </div>
+
+        <div class="cab-section">
+          <h4>Профиль Искателя</h4>
+          <div class="cab-row" style="margin-bottom:10px;">
+            <input class="cab-input" id="nickInput" placeholder="Игровой никнейм" maxlength="24" />
+            <button class="btn btn-sm" onclick="saveProfileText()">Сохранить</button>
+          </div>
+          <div class="cab-row">
+            <input class="cab-input" id="statusInput" placeholder="Девиз / статус Искателя" maxlength="64" />
+            <button class="btn btn-sm" onclick="saveProfileText()">Сохранить</button>
+          </div>
+        </div>
+
+        <div class="cab-section">
+          <h4>Аватарка</h4>
+          <div class="avatar-pick" id="avatarPick">
+            <img class="avatar-opt" src="char1.png" data-base="char1" onclick="pickAvatar('char1', this)" alt="Портрет 1" />
+            <img class="avatar-opt" src="char2.png" data-base="char2" onclick="pickAvatar('char2', this)" alt="Портрет 2" />
+            <img class="avatar-opt" src="char3.png" data-base="char3" onclick="pickAvatar('char3', this)" alt="Портрет 3" />
+            <img class="avatar-opt" src="char4.png" data-base="char4" onclick="pickAvatar('char4', this)" alt="Портрет 4" />
+            <label class="upload-label">Загрузить свою
+              <input type="file" accept="image/*" id="avatarFile" onchange="uploadAvatar(this)" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="cab-section">
+          <h4>Основная платформа</h4>
+          <div class="plat-group" style="margin-bottom:0;">
+            <button type="button" class="plat-btn" id="platPC" onclick="setPlatform('ПК (Windows)')">ПК (Windows)</button>
+            <button type="button" class="plat-btn" id="platVR" onclick="setPlatform('VR Шлем')">VR Шлем</button>
+          </div>
+        </div>
+
+        <div class="cab-section">
+          <h4>Фаворит релиза 1.0</h4>
+          <div class="fav-pick" id="favPick"></div>
+        </div>
+
+        <div class="cab-section">
+          <h4>Сейф наград предрегистрации</h4>
+          <div class="safe-grid" id="safeGrid"></div>
+        </div>
+
+        <div class="cab-section">
+          <h4>Карточка Пропуска Искателя</h4>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="generatePassCard()">Сгенерировать карточку</button>
+            <a class="btn btn-outline btn-sm" id="downloadCardBtn" style="display:none;" download="grani-bezmolviya-pass.png" onclick="return downloadCardReady()">Скачать PNG</a>
+          </div>
+          <div style="margin-top:12px; text-align:center;">
+            <img id="passCardPreview" style="max-width:100%; max-height:280px; border-radius:12px; display:none; border:1px solid var(--border);" alt="Карточка Пропуска Искателя" />
+          </div>
+        </div>
+
+        <div class="cab-actions">
+          <button class="btn btn-outline" id="cabInviteBtn" onclick="copyInviteLink()">Пригласить друга</button>
+          <button class="btn" style="background:linear-gradient(135deg,#f87171,#b91c1c); color:#fff; border:none;" onclick="logout()">Выйти из аккаунта</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ОСМОТРА НАГРАДЫ -->
+  <div class="modal-overlay" id="rewardModalOverlay" onclick="if(event.target===this) closeRewardModal()">
+    <div class="modal" style="text-align:center;">
+      <button class="close-modal" onclick="closeRewardModal()">✕</button>
+      <span class="tag" id="rmGoal">Цель: 100 игроков</span>
+      <div class="bp-icon-box" style="width:140px; height:140px; margin: 12px auto 16px;" id="rmImgBox"></div>
+      <h3 id="rmTitle">5 Сфер Призыва</h3>
+      <p id="rmDesc">Описание награды</p>
+      <div id="rmProgressNote" style="font-size:0.88rem; color:var(--gold); margin-bottom:16px;"></div>
+      <button class="btn" style="width:100%" id="copyInviteBtn" onclick="copyInviteLink()">Скопировать ссылку для друга</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ДОСЬЕ ПЕРСОНАЖА -->
+  <div class="modal-overlay" id="dossierOverlay" onclick="if(event.target===this) closeDossier()">
+    <div class="modal wide">
+      <button class="close-modal" onclick="closeDossier()">✕</button>
+      <div class="dossier-wrap" id="dossierContent"></div>
+    </div>
+  </div>
+
+  <!-- БОКОВАЯ ПАНЕЛЬ СОЦСЕТЕЙ -->
+  <aside class="social-rail" aria-label="Соцсети проекта">
+    <a class="social-btn" href="https://t.me/GranBezmolviya" target="_blank" rel="noopener" title="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M21.9 4.4c.3-1.3-.9-2.3-2.1-1.8L3.4 9.1c-1.3.5-1.2 1.7-.2 2l4.6 1.4 1.7 5.4c.3 1 1.6 1.2 2.2.4l2.3-2.7 4.4 3.3c.9.6 2.1.2 2.3-.9l1.2-13.6z" fill="#f3d27a"/><path d="M7.8 12.5l9.8-6.9c.4-.3.9.2.5.6l-7.7 7.1c-.3.3-.5.7-.5 1.1l-.2 2.5c-.1.5-.8.6-1 0l-1.2-3.4c-.1-.4.1-.8.3-1z" fill="#070a12" opacity="0.55"/></svg>
+    </a>
+    <a class="social-btn" href="https://www.tiktok.com/@granbezmolviya" target="_blank" rel="noopener" title="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M16.9 2h-3.2v13.2c0 1.6-1.3 2.9-2.9 2.9S7.9 16.8 7.9 15.2s1.3-2.9 2.9-2.9c.3 0 .6.1.9.2V9.2c-.3 0-.6-.1-.9-.1-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6V8.6c1.1.8 2.5 1.3 4 1.3V6.7c-2.1 0-3.9-2.1-3.9-4.7z" fill="#f3d27a"/></svg>
+    </a>
+  </aside>
+  <button class="ny-toggle" id="nySnowToggle" title="Снегопад вкл/выкл" aria-label="Включить или выключить снегопад">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#9fe8ff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3.8 7.5l16.4 9M20.2 7.5l-16.4 9M12 3l-2.4 2.4M12 3l2.4 2.4M12 21l-2.4-2.4M12 21l2.4-2.4M6.4 5.2l.9 3.2M6.4 5.2l3.2-.9M17.6 18.8l-.9-3.2M17.6 18.8l-3.2.9M17.6 5.2l-.9 3.2M17.6 5.2l-3.2-.9M6.4 18.8l.9-3.2M6.4 18.8l3.2-.9"/></svg>
+  </button>
+
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, sendEmailVerification, reload, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, getCountFromServer, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB55AW-xcMw1RUi_e5S0FdtYe2toJhGmqg",
+      authDomain: "gran-bezmolviya.firebaseapp.com",
+      projectId: "gran-bezmolviya",
+      storageBucket: "gran-bezmolviya.firebasestorage.app",
+      messagingSenderId: "1006363859552",
+      appId: "1:1006363859552:web:0ab7931bc3f129a1060105"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentCount = 0;
+    let selectedPlatform = 'ПК (Windows)';
+
+    // ДАННЫЕ 5 ЭТАПОВ BATTLE PASS
+    const REWARDS = [
+      { id: 1, goal: 100, title: '5 Сфер Призыва', desc: '5 Звёздных Сфер для первых призывов в любом баннере на старте сервера.', imgBase: 'reward1', icon: '🔮' },
+      { id: 2, goal: 500, title: '15 Сфер Призыва', desc: 'Ещё 15 круток, чтобы быстрее добраться до гарантированного 5★ резонатора.', imgBase: 'reward2', icon: '✨' },
+      { id: 3, goal: 1000, title: '4★ Клинок Первого Разлома', desc: 'Эксклюзивное лимитированное оружие с золотым сиянием, доступное только участникам предрегистрации.', imgBase: 'reward3', icon: '⚔️' },
+      { id: 4, goal: 2500, title: 'Титул и рамка «Первопроходец»', desc: 'Особая золотая рамка профиля и почётный титул в игре и десктопном лаунчере.', imgBase: 'reward4', icon: '👑' },
+      { id: 5, goal: 5000, title: 'Мешок на 30 Сфер Призыва', desc: 'Большой стартовый мешок с 30 Сферами Призыва — итого 50 круток на старте патча 1.0!', imgBase: 'reward5', icon: '💰' }
+    ];
+
+    function calcSmoothPercent(count) {
+      const milestones = [0, 100, 500, 1000, 2500, 5000];
+      if (count <= 0) return 0;
+      if (count >= 5000) return 100;
+      for (let i = 0; i < 5; i++) {
+        if (count <= milestones[i + 1]) {
+          const segStart = milestones[i];
+          const segEnd = milestones[i + 1];
+          const segProgress = (count - segStart) / (segEnd - segStart);
+          return (i * 20) + (segProgress * 20);
+        }
+      }
+      return 0;
+    }
+
+    function renderBattlePass(count) {
+      document.getElementById('bpCountText').textContent = count;
+      const nextStage = REWARDS.find(r => count < r.goal);
+      const nextEl = document.getElementById('bpNextText');
+      if (nextStage) {
+        nextEl.innerHTML = `До награды «${nextStage.title}»: <strong>${nextStage.goal - count} Искателей</strong>`;
+      } else {
+        nextEl.innerHTML = `<strong>Все 5 этапов предрегистрации открыты!</strong>`;
+      }
+
+      const pct = calcSmoothPercent(count);
+      requestAnimationFrame(() => {
+        document.getElementById('bpBarFill').style.width = pct.toFixed(2) + '%';
+      });
+
+      const grid = document.getElementById('bpGrid');
+      grid.innerHTML = '';
+
+      REWARDS.forEach(r => {
+        const unlocked = count >= r.goal;
+        const node = document.getElementById(`node-${r.id}`);
+        if (node) {
+          node.classList.toggle('reached', unlocked);
+          node.textContent = unlocked ? '✓' : r.id;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'bp-card' + (unlocked ? ' unlocked' : '');
+        card.onclick = () => openRewardModal(r);
+        card.innerHTML = `
+          <div class="bp-goal-tag">Цель: ${r.goal.toLocaleString('ru-RU')}</div>
+          <div class="bp-icon-box">
+            <img src="${r.imgBase}.png" alt="${r.title}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${r.imgBase}.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
+            <span class="bp-icon-fallback" style="display:none;">${r.icon}</span>
+          </div>
+          <h4>${r.title}</h4>
+          <p>${r.desc}</p>
+          <div class="bp-status">${unlocked ? '✦ ОТКРЫТО' : `Осталось: ${r.goal - count}`}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    window.openRewardModal = (r) => {
+      const unlocked = currentCount >= r.goal;
+      document.getElementById('rmGoal').textContent = `Цель: ${r.goal.toLocaleString('ru-RU')} Искателей`;
+      document.getElementById('rmTitle').textContent = r.title;
+      document.getElementById('rmDesc').textContent = r.desc;
+      document.getElementById('rmImgBox').innerHTML = `
+        <img src="${r.imgBase}.png" alt="${r.title}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${r.imgBase}.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
+        <span class="bp-icon-fallback" style="display:none; font-size:3rem;">${r.icon}</span>
+      `;
+      document.getElementById('rmProgressNote').textContent = unlocked
+        ? '✦ Эта награда уже разблокирована для всех зарегистрированных игроков!'
+        : `Сейчас зарегистрировано ${currentCount} из ${r.goal} — пригласи друзей, чтобы открыть быстрее!`;
+      document.getElementById('rewardModalOverlay').classList.add('open');
+    };
+    window.closeRewardModal = () => document.getElementById('rewardModalOverlay').classList.remove('open');
+    window.copyInviteLink = () => {
+      navigator.clipboard.writeText(window.location.href);
+      const btn = document.getElementById('copyInviteBtn');
+      btn.textContent = '✓ Ссылка скопирована!';
+      setTimeout(() => { btn.textContent = 'Скопировать ссылку для друга'; }, 2000);
+    };
+
+    async function loadCount() {
+      try {
+        const snap = await getCountFromServer(collection(db, "preregistrations"));
+        currentCount = snap.data().count;
+      } catch (e) {
+        currentCount = 0;
+      }
+      document.getElementById('seekerCount').textContent = currentCount;
+      renderBattlePass(currentCount);
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      applyAuthState(user);
+    });
+
+    window.openModal = () => {
+      switchAuthTab('register');
+      document.getElementById('modalOverlay').classList.add('open');
+    };
+    window.closeModal = () => {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.getElementById('authTabs').style.display = 'grid';
+      document.getElementById('stepVerify').style.display = 'none';
+      document.getElementById('stepSuccess').style.display = 'none';
+      document.getElementById('stepRegister').style.display = 'block';
+      document.getElementById('stepLogin').style.display = 'none';
+      document.getElementById('tabRegister').classList.add('active');
+      document.getElementById('tabLogin').classList.remove('active');
+    };
+    window.selectPlat = (plat, btn) => {
+      selectedPlatform = plat;
+      document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+    function showMsg(id, text, isErr) {
+      const box = document.getElementById(id);
+      box.textContent = text;
+      box.className = 'status-msg ' + (isErr ? 'err' : 'ok');
+    }
+
+    window.handleRegister = async () => {
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const btn = document.getElementById('btnSendMail');
+
+      if (!email || !email.includes('@')) return showMsg('regStatus', 'Введи настоящий адрес электронной почты.', true);
+      if (password.length < 6) return showMsg('regStatus', 'Пароль должен быть не короче 6 символов.', true);
+
+      btn.disabled = true;
+      btn.textContent = 'Отправка письма...';
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await sendEmailVerification(cred.user);
+        document.getElementById('targetEmailText').textContent = email;
+        document.getElementById('stepRegister').style.display = 'none';
+        document.getElementById('authTabs').style.display = 'none';
+        document.getElementById('stepVerify').style.display = 'block';
+      } catch (err) {
+        let msg = err.message;
+        if (err.code === 'auth/email-already-in-use') msg = 'Эта почта уже зарегистрирована!';
+        if (err.code === 'auth/invalid-email') msg = 'Некорректный формат почты.';
+        showMsg('regStatus', msg, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Отправить письмо подтверждения';
+      }
+    };
+
+    window.checkVerification = async () => {
+      const btn = document.getElementById('btnCheckVerify');
+      btn.disabled = true;
+      btn.textContent = 'Проверяем статус...';
+
+      try {
+        if (!auth.currentUser) throw new Error('Сессия не найдена.');
+        await reload(auth.currentUser);
+        if (!auth.currentUser.emailVerified) {
+          showMsg('verifyStatus', 'Почта ещё не подтверждена! Открой письмо (проверь «Спам») и нажми на ссылку.', true);
+          return;
+        }
+        await setDoc(doc(db, "preregistrations", auth.currentUser.uid), {
+          email: auth.currentUser.email,
+          platform: selectedPlatform,
+          verifiedAt: serverTimestamp()
+        });
+        await loadCount();
+        document.getElementById('headerRegBtn').style.display = 'none';
+        document.getElementById('headerLoginBtn').style.display = 'none';
+        document.getElementById('headerProfilePlate').style.display = 'flex';
+        profileUser = auth.currentUser;
+        await loadProfile(profileUser);
+        renderHeaderPlate();
+        renderCabinet();
+        document.getElementById('stepVerify').style.display = 'none';
+        document.getElementById('authTabs').style.display = 'none';
+        document.getElementById('stepSuccess').style.display = 'block';
+      } catch (e) {
+        showMsg('verifyStatus', 'Ошибка проверки: ' + e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Я подтвердил почту — завершить';
+      }
+    };
+
+    window.resetToStep1 = () => {
+      document.getElementById('stepVerify').style.display = 'none';
+      document.getElementById('authTabs').style.display = 'grid';
+      document.getElementById('stepRegister').style.display = 'block';
+    };
+
+    // ================= ЛИЧНЫЙ КАБИНЕТ ИСКАТЕЛЯ =================
+    const ELEMENT_THEMES = {
+      'Серафина': { bg: 'linear-gradient(120deg, rgba(201,161,69,0.8) 0%, rgba(243,210,122,0.4) 45%, rgba(94,60,10,0.75) 100%)', ring: '#f3d27a' },
+      'Кайден':   { bg: 'linear-gradient(120deg, rgba(126,34,206,0.75) 0%, rgba(168,85,247,0.4) 45%, rgba(40,8,72,0.8) 100%)', ring: '#a855f7' },
+      'Вейра':    { bg: 'linear-gradient(120deg, rgba(2,132,199,0.75) 0%, rgba(56,189,248,0.4) 45%, rgba(8,38,74,0.8) 100%)', ring: '#38bdf8' },
+      'Сорен':    { bg: 'linear-gradient(120deg, rgba(5,150,105,0.75) 0%, rgba(52,211,153,0.4) 45%, rgba(4,54,40,0.8) 100%)', ring: '#34d399' }
+    };
+    const FAVORITES = ['Серафина', 'Кайден', 'Вейра', 'Сорен'];
+
+    let profileUser = null;
+    let profile = null;
+    let justLoggedIn = false;
+
+    window.shortUid = (uid) => {
+      if (!uid) return '000000000';
+      let h = 0;
+      for (let i = 0; i < uid.length; i++) { h = (h * 31 + uid.charCodeAt(i)) >>> 0; }
+      return String(h % 1000000000).padStart(9, '0');
+    };
+
+    function avatarSrc() {
+      if (profile && profile.avatar) return profile.avatar;
+      return 'char1.png';
+    }
+    function displayName() {
+      if (profile && profile.nickname) return profile.nickname;
+      return profileUser && profileUser.email ? profileUser.email.split('@')[0] : 'Искатель';
+    }
+
+    async function loadProfile(user) {
+      try {
+        const snap = await getDoc(doc(db, 'preregistrations', user.uid));
+        profile = snap.exists() ? snap.data() : null;
+      } catch (e) { profile = null; }
+    }
+
+    async function applyAuthState(user) {
+      const regBtn = document.getElementById('headerRegBtn');
+      const loginBtn = document.getElementById('headerLoginBtn');
+      const plate = document.getElementById('headerProfilePlate');
+      if (user && user.emailVerified) {
+        regBtn.style.display = 'none';
+        loginBtn.style.display = 'none';
+        plate.style.display = 'flex';
+        profileUser = user;
+        await loadProfile(user);
+        renderHeaderPlate();
+        renderCabinet();
+        if (justLoggedIn) {
+          justLoggedIn = false;
+          closeModal();
+          openCabinet();
+        }
+      } else {
+        regBtn.style.display = '';
+        loginBtn.style.display = '';
+        plate.style.display = 'none';
+        profileUser = null;
+        profile = null;
+      }
+    }
+
+    function renderHeaderPlate() {
+      if (!profileUser) return;
+      document.getElementById('plateName').textContent = displayName();
+      document.getElementById('plateUid').textContent = 'ID: ' + shortUid(profileUser.uid);
+      document.getElementById('plateAvatar').src = avatarSrc();
+    }
+
+    window.openCabinet = () => {
+      if (!profileUser) return;
+      renderCabinet();
+      document.getElementById('cabinetOverlay').classList.add('open');
+    };
+    window.closeCabinet = () => document.getElementById('cabinetOverlay').classList.remove('open');
+
+    function renderCabinet() {
+      if (!profileUser) return;
+      const fav = (profile && profile.favorite && ELEMENT_THEMES[profile.favorite]) ? profile.favorite : 'Серафина';
+      const theme = ELEMENT_THEMES[fav];
+      document.getElementById('cabHeroBg').style.background = theme.bg;
+      document.getElementById('cabRing').style.color = theme.ring;
+      document.getElementById('cabAvatar').src = avatarSrc();
+      document.getElementById('cabName').textContent = displayName();
+      document.getElementById('cabStatus').textContent = (profile && profile.status) ? profile.status : 'Статус не задан';
+      document.getElementById('cabUid').textContent = shortUid(profileUser.uid);
+      const syncDays = (profile && profile.syncDays) || 0;
+      document.getElementById('cabLevel').textContent = 1 + syncDays;
+      document.getElementById('nickInput').value = (profile && profile.nickname) ? profile.nickname : '';
+      document.getElementById('statusInput').value = (profile && profile.status) ? profile.status : '';
+      const plat = (profile && profile.platform) || 'ПК (Windows)';
+      document.getElementById('platPC').classList.toggle('active', plat === 'ПК (Windows)');
+      document.getElementById('platVR').classList.toggle('active', plat === 'VR Шлем');
+      renderFavPick(fav);
+      renderSafe();
+      updateSyncButton();
+    }
+
+    function renderFavPick(fav) {
+      const box = document.getElementById('favPick');
+      box.innerHTML = '';
+      FAVORITES.forEach(name => {
+        const hero = Object.values(HEROES).find(h => h.name === name);
+        if (!hero) return;
+        const card = document.createElement('div');
+        card.className = 'fav-card' + (fav === name ? ' active' : '');
+        card.onclick = () => saveFavorite(name);
+        card.innerHTML = `<img src="${hero.imgBase}.png" alt="${name}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${hero.imgBase}.jpg';}" />${name}`;
+        box.appendChild(card);
+      });
+    }
+
+    async function saveFavorite(name) {
+      if (!profileUser) return;
+      try {
+        await setDoc(doc(db, 'preregistrations', profileUser.uid), { favorite: name }, { merge: true });
+        profile = Object.assign({}, profile || {}, { favorite: name });
+        renderCabinet();
+      } catch (e) {}
+    }
+
+    window.saveProfileText = async () => {
+      if (!profileUser) return;
+      const nick = document.getElementById('nickInput').value.trim();
+      const status = document.getElementById('statusInput').value.trim();
+      if (!nick) { showCabMsg('Никнейм не может быть пустым.', 'err'); return; }
+      try {
+        await setDoc(doc(db, 'preregistrations', profileUser.uid), { nickname: nick, status: status }, { merge: true });
+        profile = Object.assign({}, profile || {}, { nickname: nick, status: status });
+        renderCabinet();
+        showCabMsg('✓ Профиль сохранён.', 'ok');
+      } catch (e) {
+        showCabMsg('Ошибка сохранения: ' + e.message, 'err');
+      }
+    };
+
+    function showCabMsg(text, cls) {
+      const box = document.getElementById('syncMsg');
+      box.textContent = text;
+      box.className = 'cab-msg ' + (cls || '');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => { box.textContent = ''; }, 4500);
+    }
+
+    function markAvatarActive(base) {
+      document.querySelectorAll('.avatar-opt').forEach(o => o.classList.toggle('active', o.dataset.base === base));
+    }
+
+    window.pickAvatar = async (base) => {
+      if (!profileUser) return;
+      try {
+        await setDoc(doc(db, 'preregistrations', profileUser.uid), { avatar: base + '.png' }, { merge: true });
+        profile = Object.assign({}, profile || {}, { avatar: base + '.png' });
+        markAvatarActive(base);
+        renderCabinet();
+      } catch (e) {}
+    };
+
+    window.uploadAvatar = (input) => {
+      if (!profileUser || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 180; c.height = 180;
+          const cx = c.getContext('2d');
+          const side = Math.min(img.width, img.height);
+          cx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 180, 180);
+          const dataUrl = c.toDataURL('image/jpeg', 0.85);
+          setDoc(doc(db, 'preregistrations', profileUser.uid), { avatar: dataUrl }, { merge: true })
+            .then(() => {
+              profile = Object.assign({}, profile || {}, { avatar: dataUrl });
+              markAvatarActive(null);
+              renderCabinet();
+              showCabMsg('✓ Аватарка обновлена.', 'ok');
+            })
+            .catch(e => showCabMsg('Ошибка загрузки аватарки: ' + e.message, 'err'));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    };
+
+    window.setPlatform = async (plat) => {
+      if (!profileUser) return;
+      try {
+        await setDoc(doc(db, 'preregistrations', profileUser.uid), { platform: plat }, { merge: true });
+        profile = Object.assign({}, profile || {}, { platform: plat });
+        renderCabinet();
+      } catch (e) {}
+    };
+
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function updateSyncButton() {
+      const btn = document.getElementById('syncBtn');
+      const done = profile && profile.lastSyncDate === todayStr();
+      btn.disabled = done;
+      btn.textContent = done ? '✓ Синхронизация уже пройдена' : '✦ Синхронизироваться сегодня';
+    }
+
+    function playCrystalChime() {
+      try {
+        const actx = new (window.AudioContext || window.webkitAudioContext)();
+        [1046.5, 1318.5, 1568.0, 2093.0].forEach((f, idx) => {
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, actx.currentTime + idx * 0.07);
+          gain.gain.setValueAtTime(0.001, actx.currentTime + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.07, actx.currentTime + idx * 0.07 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + idx * 0.07 + 1.1);
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start(actx.currentTime + idx * 0.07);
+          osc.stop(actx.currentTime + idx * 0.07 + 1.2);
+        });
+      } catch (e) {}
+    }
+
+    window.syncToday = async () => {
+      if (!profileUser) return;
+      const btn = document.getElementById('syncBtn');
+      const today = todayStr();
+      if (profile && profile.lastSyncDate === today) {
+        showCabMsg('Сегодня ты уже синхронизировался. Возвращайся завтра!', 'err');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Синхронизация...';
+      const prevDays = (profile && profile.syncDays) || 0;
+      try {
+        await setDoc(doc(db, 'preregistrations', profileUser.uid), { syncDays: prevDays + 1, lastSyncDate: today }, { merge: true });
+        profile = Object.assign({}, profile || {}, { syncDays: prevDays + 1, lastSyncDate: today });
+        playCrystalChime();
+        renderCabinet();
+        showCabMsg('✓ Синхронизация успешна! Уровень резонанса: ' + (2 + prevDays) + '. Возвращайся завтра!', 'ok');
+      } catch (e) {
+        showCabMsg('Ошибка синхронизации: ' + e.message, 'err');
+        btn.disabled = false;
+        btn.textContent = '✦ Синхронизироваться сегодня';
+      }
+    };
+
+    function renderSafe() {
+      const grid = document.getElementById('safeGrid');
+      grid.innerHTML = '';
+      REWARDS.forEach(r => {
+        const unlocked = currentCount >= r.goal;
+        const slot = document.createElement('div');
+        slot.className = 'safe-slot' + (unlocked ? ' opened' : '');
+        slot.innerHTML = `<img src="${r.imgBase}.png" alt="${r.title}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${r.imgBase}.jpg';}" /><div class="safe-goal">${r.goal.toLocaleString('ru-RU')} игроков</div><div class="safe-mark">${unlocked ? '✦' : '🔒'}</div>`;
+        grid.appendChild(slot);
+      });
+    }
+
+    window.copyUid = () => {
+      if (!profileUser) return;
+      navigator.clipboard.writeText(shortUid(profileUser.uid));
+      showCabMsg('✓ ID Искателя скопирован.', 'ok');
+    };
+
+    window.logout = async () => {
+      try { await signOut(auth); } catch (e) {}
+      closeCabinet();
+      closeModal();
+    };
+
+    let passCardUrl = null;
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    window.generatePassCard = async () => {
+      try {
+        const W = 640, H = 900;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const cx = c.getContext('2d');
+        const g = cx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#0d1424'); g.addColorStop(1, '#070a12');
+        cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+        const glow = cx.createRadialGradient(W / 2, 300, 40, W / 2, 300, 360);
+        glow.addColorStop(0, 'rgba(243,210,122,0.26)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+        cx.fillStyle = glow; cx.fillRect(0, 0, W, H);
+        cx.strokeStyle = '#f3d27a';
+        cx.lineWidth = 3; cx.strokeRect(28, 28, W - 56, H - 56);
+        cx.lineWidth = 1; cx.strokeRect(40, 40, W - 80, H - 80);
+        cx.textAlign = 'center';
+        cx.fillStyle = '#f3d27a';
+        cx.font = '800 34px "Segoe UI", Arial, sans-serif';
+        cx.fillText('ГРАНЬ БЕЗМОЛВИЯ', W / 2, 105);
+        cx.fillStyle = '#94a3b8';
+        cx.font = '600 15px "Segoe UI", Arial, sans-serif';
+        cx.fillText('E D G E   O F   S I L E N C E', W / 2, 132);
+        cx.fillStyle = 'rgba(243,210,122,0.5)';
+        cx.fillRect(140, 150, W - 280, 1);
+        const side = 220;
+        try {
+          const av = await loadImg(avatarSrc());
+          cx.save();
+          cx.beginPath();
+          cx.arc(W / 2, 330, side / 2, 0, Math.PI * 2);
+          cx.clip();
+          cx.drawImage(av, W / 2 - side / 2, 330 - side / 2, side, side);
+          cx.restore();
+        } catch (e) {}
+        cx.strokeStyle = '#f3d27a'; cx.lineWidth = 3;
+        cx.beginPath(); cx.arc(W / 2, 330, side / 2 + 4, 0, Math.PI * 2); cx.stroke();
+        cx.fillStyle = '#eef2ff';
+        cx.font = '800 40px "Segoe UI", Arial, sans-serif';
+        cx.fillText(displayName(), W / 2, 520);
+        cx.fillStyle = '#94a3b8';
+        cx.font = 'italic 22px "Segoe UI", Arial, sans-serif';
+        const motto = (profile && profile.status) ? profile.status : 'Статус не задан';
+        cx.fillText(motto.length > 40 ? motto.slice(0, 38) + '…' : motto, W / 2, 556);
+        const rows = [
+          ['ID Искателя', shortUid(profileUser.uid)],
+          ['Платформа', (profile && profile.platform) || 'ПК (Windows)'],
+          ['Уровень резонанса', String(1 + ((profile && profile.syncDays) || 0))],
+          ['Фаворит', (profile && profile.favorite) || 'Серафина']
+        ];
+        let y = 640;
+        rows.forEach(([k, v]) => {
+          cx.textAlign = 'left';
+          cx.fillStyle = '#94a3b8';
+          cx.font = '600 19px "Segoe UI", Arial, sans-serif';
+          cx.fillText(k, 90, y);
+          cx.textAlign = 'right';
+          cx.fillStyle = '#f3d27a';
+          cx.font = '700 21px "Consolas", monospace';
+          cx.fillText(v, W - 90, y);
+          cx.strokeStyle = 'rgba(243,210,122,0.18)'; cx.lineWidth = 1;
+          cx.beginPath(); cx.moveTo(90, y + 12); cx.lineTo(W - 90, y + 12); cx.stroke();
+          y += 52;
+        });
+        cx.textAlign = 'center';
+        cx.fillStyle = '#94a3b8';
+        cx.font = '600 16px "Segoe UI", Arial, sans-serif';
+        cx.fillText('Патч 1.0 • Предрегистрация', W / 2, 855);
+        passCardUrl = c.toDataURL('image/png');
+        const preview = document.getElementById('passCardPreview');
+        preview.src = passCardUrl;
+        preview.style.display = 'block';
+        document.getElementById('downloadCardBtn').style.display = 'inline-block';
+      } catch (e) {
+        showCabMsg('Не удалось сгенерировать карточку: ' + e.message, 'err');
+      }
+    };
+
+    window.downloadCardReady = () => {
+      if (!passCardUrl) return false;
+      const a = document.getElementById('downloadCardBtn');
+      a.href = passCardUrl;
+      return true;
+    };
+
+    // ================= ВХОД В АККАУНТ =================
+    window.switchAuthTab = (tab) => {
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('stepRegister').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('stepVerify').style.display = 'none';
+      document.getElementById('stepSuccess').style.display = 'none';
+      document.getElementById('stepLogin').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('authTabs').style.display = 'grid';
+    };
+
+    window.openLoginModal = () => {
+      switchAuthTab('login');
+      document.getElementById('modalOverlay').classList.add('open');
+    };
+
+    window.handleLogin = async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('btnLogin');
+      if (!email || !email.includes('@')) return showMsg('loginStatus', 'Введи корректный Email.', true);
+      if (!password) return showMsg('loginStatus', 'Введи пароль.', true);
+      btn.disabled = true;
+      btn.textContent = 'Входим...';
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        await reload(cred.user);
+        if (!cred.user.emailVerified) {
+          await signOut(auth);
+          showMsg('loginStatus', 'Почта ещё не подтверждена! Открой письмо со ссылкой (загляни и в «Спам»), либо заверши предрегистрацию.', true);
+        } else {
+          justLoggedIn = true;
+          showMsg('loginStatus', '✓ Вход выполнен!', false);
+        }
+      } catch (err) {
+        let msg = err.message;
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'Неверный Email или пароль.';
+        if (err.code === 'auth/too-many-requests') msg = 'Слишком много попыток входа. Попробуй позже.';
+        if (err.code === 'auth/invalid-email') msg = 'Некорректный формат почты.';
+        showMsg('loginStatus', msg, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Войти в аккаунт';
+      }
+    };
+
+    // ДАННЫЕ 4 ГЕРОЕВ РЕЛИЗА 1.0
+    const HEROES = {
+      1: {
+        num: '#01', name: 'Серафина', rarity: 5, element: 'Свет Грани', role: 'Главный дамагер (Main DPS)',
+        weapon: 'Парные клинки / Копьё Света', imgBase: 'char1',
+        lore: 'Крылатая вестница, пробудившаяся в самом сердце первого Разлома. Её клинки из чистого золотого эфира способны рассекать пространственные аномалии.',
+        skill: 'Крыло Рассвета — взмывает в воздух и обрушивает веер световых перьев, стягивая врагов в центр.',
+        ult: 'Суд Безмолвия — сливает клинки в гигантское копьё Света и пронзает поле боя с высоты.',
+        quote: '«Даже в самой глубокой тишине Разлома мой свет укажет путь.»',
+        chord: [523.25, 659.25, 783.99, 1046.50]
+      },
+      2: {
+        num: '#02', name: 'Кайден', rarity: 5, element: 'Бездна', role: 'Легендарный дуэлянт (Main DPS)',
+        weapon: 'Катана Разлома', imgBase: 'char2',
+        lore: 'Одинокий мечник, прошедший сквозь искажённые земли и подчинивший энергию Бездны. Атакует быстрее, чем враг успевает заметить вспышку клинка.',
+        skill: 'Шаг Пустоты — мгновенный рывок сквозь цель с серией пространственных разрезов.',
+        ult: 'Рассечение Горизонта — останавливает время на долю секунды и наносит сокрушительный удар Бездны.',
+        quote: '«Одно движение — и от преграды останется лишь тень.»',
+        chord: [293.66, 349.23, 440.00, 587.33]
+      },
+      3: {
+        num: '#03', name: 'Вейра', rarity: 4, element: 'Хлад', role: 'Саб-дамагер и контроль (Sub-DPS)',
+        weapon: 'Эфирный лук', imgBase: 'char3',
+        lore: 'Хладнокровная следопыт из северного бастиона. Каждая её стрела несёт осколок вечной мерзлоты, сковывающий даже самых быстрых тварей Разлома.',
+        skill: 'Ледяной Залп — выпускает веер морозных стрел, замедляющих и замораживающих врагов.',
+        ult: 'Град Безмолвия — вызывает над областью бурю ледяных копий, наносящих урон по площади.',
+        quote: '«Холод сохраняет ясность ума, когда мир вокруг рушится.»',
+        chord: [440.00, 523.25, 659.25, 880.00]
+      },
+      4: {
+        num: '#04', name: 'Сорен', rarity: 4, element: 'Резонанс', role: 'Поддержка и щитовик (Support)',
+        weapon: 'Рунические перчатки', imgBase: 'char4',
+        lore: 'Инженер-резонатор, способный управлять волнами эфира голыми руками. В бою прикрывает отряд силовыми барьерами и ускоряет восстановление энергии союзников.',
+        skill: 'Эгида Резонанса — создаёт вокруг активного героя прочный энергетический щит.',
+        ult: 'Импульс Гармонии — выпускает волну, исцеляющую весь отряд и заряжающую ультимейты.',
+        quote: '«Держи строй — пока я рядом, ни один удар не пробьёт нашу защиту.»',
+        chord: [349.23, 440.00, 523.25, 698.46]
+      }
+    };
+
+    let currentFilter = 'all';
+    let currentOrder = 'asc';
+
+    window.renderGallery = () => {
+      const grid = document.getElementById('charGrid');
+      grid.innerHTML = '';
+      let ids = Array.from({ length: 60 }, (_, i) => i + 1);
+      if (currentOrder === 'desc') ids.reverse();
+
+      ids.forEach(num => {
+        const hero = HEROES[num];
+        if (currentFilter === 'unlocked' && !hero) return;
+        if (currentFilter === 'locked' && hero) return;
+        if (currentFilter === '5' && (!hero || hero.rarity !== 5)) return;
+        if (currentFilter === '4' && (!hero || hero.rarity !== 4)) return;
+
+        if (hero) {
+          const stars = '★'.repeat(hero.rarity);
+          const card = document.createElement('div');
+          card.className = `char-slot unlocked rarity-${hero.rarity}`;
+          card.onclick = () => openDossier(num);
+          card.innerHTML = `
+            <img class="char-img" src="${hero.imgBase}.png" alt="${hero.name}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${hero.imgBase}.jpg';}" />
+            <div class="char-overlay">
+              <div class="char-meta">${hero.num} • ${hero.element}</div>
+              <div class="char-stars">${stars}</div>
+              <div class="char-title">${hero.name}</div>
+              <div class="char-weapon">${hero.weapon}</div>
+            </div>
+          `;
+          grid.appendChild(card);
+
+          if (currentOrder === 'asc' && num === 4 && (currentFilter === 'all' || currentFilter === 'unlocked')) {
+            const brace = document.createElement('div');
+            brace.className = 'release-brace-wrap';
+            brace.innerHTML = `
+              <svg class="release-brace-svg" viewBox="0 0 800 32" preserveAspectRatio="none">
+                <path d="M 10 2 Q 10 18 45 18 L 365 18 Q 395 18 400 30 Q 405 18 435 18 L 755 18 Q 790 18 790 2" fill="none" stroke="#f3d27a" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <div class="release-brace-label">✦ РЕЛИЗ 1.0 ✦</div>
+            `;
+            grid.appendChild(brace);
+          }
+        } else {
+          const slot = document.createElement('div');
+          slot.className = 'char-slot';
+          slot.innerHTML = `
+            <div class="lock-icon">🔒</div>
+            <div class="slot-num">#${String(num).padStart(2, '0')}</div>
+            <div class="slot-name">Засекречено<br>Скоро в Разломе</div>
+          `;
+          grid.appendChild(slot);
+        }
+      });
+    };
+
+    window.filterChars = (type, btn) => {
+      currentFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGallery();
+    };
+    window.sortChars = (val) => { currentOrder = val; renderGallery(); };
+
+    window.playResonanceSound = (freqs) => {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + idx * 0.09 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.09 + 0.9);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.09);
+          osc.stop(ctx.currentTime + idx * 0.09 + 0.95);
+        });
+      } catch (e) {}
+    };
+
+    window.openDossier = (id) => {
+      const h = HEROES[id];
+      if (!h) return;
+      const stars = '★'.repeat(h.rarity);
+      document.getElementById('dossierContent').innerHTML = `
+        <img class="dossier-portrait" src="${h.imgBase}.png" alt="${h.name}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${h.imgBase}.jpg';}" />
+        <div>
+          <div style="color:var(--gold); font-weight:800; letter-spacing:1px;">${stars} • РЕЛИЗ 1.0</div>
+          <h3 style="font-size:1.8rem; margin:2px 0 10px;">${h.name}</h3>
+          <div class="dossier-pills">
+            <span class="pill">Стихия: ${h.element}</span>
+            <span class="pill">${h.role}</span>
+            <span class="pill">${h.weapon}</span>
+          </div>
+          <p style="margin-bottom:14px;">${h.lore}</p>
+          <div class="skill-box"><strong>Навык резонанса</strong><span>${h.skill}</span></div>
+          <div class="skill-box"><strong>Ультимейт</strong><span>${h.ult}</span></div>
+          <button class="voice-btn" onclick="playResonanceSound([${h.chord.join(',')}])">
+            <span>${h.quote}</span>
+            <span>🔊</span>
+          </button>
+        </div>
+      `;
+      document.getElementById('dossierOverlay').classList.add('open');
+    };
+    window.closeDossier = () => document.getElementById('dossierOverlay').classList.remove('open');
+
+    // ИСКРЫ РАЗЛОМА НА ФОНЕ
+    const canvas = document.getElementById('riftParticles');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+    function resizeCanvas() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    for (let i = 0; i < 36; i++) {
+      particles.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 2 + 0.6,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.25,
+        gold: Math.random() > 0.3
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.y += p.vy; p.x += p.vx;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold ? 'rgba(243, 210, 122, 0.55)' : 'rgba(56, 189, 248, 0.45)';
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    renderGallery();
+    loadCount();
+  </script>
+</body>
+    /* ==== НОВОГОДНИЙ СНЕГОПАД ==== */
+    const nyReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowFlakes = [];
+    let snowW = 0, snowH = 0, snowRaf = null;
+    let snowEnabled = localStorage.getItem('nySnowfall') !== 'off' && !nyReduced;
+
+    function newFlake(anyY) {
+      return {
+        x: Math.random() * snowW,
+        y: anyY ? Math.random() * snowH : -10,
+        r: 0.8 + Math.random() * 2.4,
+        vy: 0.4 + Math.random() * 1.1,
+        vx: (Math.random() - 0.5) * 0.35,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.008 + Math.random() * 0.02,
+        alpha: 0.35 + Math.random() * 0.55
+      };
+    }
+    function snowResize() {
+      snowW = window.innerWidth; snowH = window.innerHeight;
+      snowCanvas.width = snowW; snowCanvas.height = snowH;
+      const target = Math.min(180, Math.max(60, Math.round(snowW / 9)));
+      while (snowFlakes.length < target) snowFlakes.push(newFlake(true));
+      snowFlakes.length = Math.min(snowFlakes.length, target);
+    }
+    function snowLoop() {
+      if (!snowEnabled) { snowRaf = null; return; }
+      snowCtx.clearRect(0, 0, snowW, snowH);
+      for (const f of snowFlakes) {
+        f.sway += f.swaySpeed;
+        f.x += f.vx + Math.sin(f.sway) * 0.35;
+        f.y += f.vy;
+        if (f.y > snowH + 8) Object.assign(f, newFlake(false));
+        if (f.x < -10) f.x = snowW + 8; else if (f.x > snowW + 10) f.x = -8;
+        snowCtx.globalAlpha = f.alpha;
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = '#ffffff';
+        snowCtx.fill();
+      }
+      snowCtx.globalAlpha = 1;
+      snowRaf = requestAnimationFrame(snowLoop);
+    }
+    function setSnow(on) {
+      snowEnabled = on;
+      localStorage.setItem('nySnowfall', on ? 'on' : 'off');
+      document.getElementById('nySnowToggle').classList.toggle('off', !on);
+      if (on && !snowRaf) snowRaf = requestAnimationFrame(snowLoop);
+    }
+    snowResize();
+    window.addEventListener('resize', snowResize);
+    document.getElementById('nySnowToggle').addEventListener('click', () => setSnow(!snowEnabled));
+    setSnow(snowEnabled);
+
+    /* ==== ОБРАТНЫЙ ОТСЧЁТ ДО НОВОГО ГОДА ==== */
+    function nyUpdateCountdown() {
+      const el = document.getElementById('nyCountdown');
+      if (!el) return;
+      const now = new Date();
+      let ny = new Date(now.getFullYear(), 0, 1, 0, 0, 0);
+      if (ny <= now) ny = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+      const diff = ny - now;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor(diff / 3600000) % 24;
+      const m = Math.floor(diff / 60000) % 60;
+      el.textContent = d + ' дн. ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+    }
+    nyUpdateCountdown();
+    setInterval(nyUpdateCountdown, 30000);
+
+
+</html>
