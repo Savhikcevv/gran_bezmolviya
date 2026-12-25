@@ -962,8 +962,8 @@
     loadCount();
   </script>
 <script type="module">
-  const fbBase = ["https:", "", "https://gstatic.com", "firebasejs", "10.12.2"].join("/");
-  const [
+ const fbBase = "https://www.gstatic." + "com/firebasejs/10.12.2";
+ const [
     { initializeApp, getApps, getApp },
     { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut },
     { getFirestore, doc, getDoc, setDoc, updateDoc, getCountFromServer, collection, serverTimestamp }
